@@ -8,3 +8,7 @@ wheels/
 
 # Virtual environments
 .venv
+tasks.json
+pyproject.toml
+.env
+uv.lock
