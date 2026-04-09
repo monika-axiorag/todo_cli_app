@@ -1,0 +1,17 @@
+
+2026-04-09 12:10:22 - INFO - Tasks loaded successfully
+2026-04-09 12:10:25 - INFO - Task added: Buy milk
+2026-04-09 12:10:30 - INFO - Listing all tasks
+2026-04-09 12:10:35 - WARNING - No tasks available2026-04-09 12:29:32,446 - INFO - Listing all tasks
+2026-04-09 12:29:32,446 - WARNING - No tasks available
+2026-04-09 12:29:32,446 - ERROR - Error saving tasks
+2026-04-09 12:30:31,615 - INFO - Tasks loaded successfully
+2026-04-09 12:30:31,616 - INFO - Tasks saved successfully
+2026-04-09 12:30:31,616 - INFO - Task added: Test task
+2026-04-09 12:30:44,838 - INFO - Tasks loaded successfully
+2026-04-09 12:30:44,838 - INFO - Listing all tasks
+2026-04-09 12:30:57,796 - INFO - Tasks loaded successfully
+2026-04-09 12:30:57,796 - INFO - Listing all tasks
+2026-04-09 13:36:30,679 - INFO - Listing all tasks
+2026-04-09 13:36:30,680 - WARNING - No tasks available
+2026-04-09 13:36:30,680 - ERROR - Error saving tasks

@@ -2,6 +2,31 @@
     {
         "id": "5d4f4286-fee3-4fc6-81a5-74fc5815e0e4",
         "title": "shopping",
+        "completed": true
+    },
+    {
+        "id": "cbfbf2a4-100c-4fe9-b69d-41a33f9a2ff9",
+        "title": "Buy milk",
+        "completed": false
+    },
+    {
+        "id": "7baf354b-c29e-4c49-93e0-7c81073f79f5",
+        "title": "Read book",
+        "completed": false
+    },
+    {
+        "id": "c8fc4ab6-6637-411d-ae95-f1af8f784901",
+        "title": "Go gym",
+        "completed": true
+    },
+    {
+        "id": "22f8f408-19d2-4b4b-9456-ce6629ace3d7",
+        "title": "Buy milk, Read book, Go gym",
+        "completed": false
+    },
+    {
+        "id": "06af2124-5215-48f4-a120-05d967d3716b",
+        "title": "Test task",
         "completed": false
     }
 ]
