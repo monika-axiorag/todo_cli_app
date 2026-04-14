@@ -1,0 +1,22 @@
+[
+    {
+        "id": "fae10257-2ab3-4f59-8773-32b8ff5ff24f",
+        "title": "Buy milk",
+        "completed": false
+    },
+    {
+        "id": "4cb6d60b-2918-40e5-a823-8588fe63ac31",
+        "title": "Buy Groceries",
+        "completed": false
+    },
+    {
+        "id": "5912096a-69f9-4b77-bd8c-941ef7883c4c",
+        "title": "Go to Gym",
+        "completed": false
+    },
+    {
+        "id": "68e486b9-4730-4e5d-aa92-9932fad5f63d",
+        "title": "Read book",
+        "completed": true
+    }
+]
