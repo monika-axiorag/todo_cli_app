@@ -1,14 +1,53 @@
 from fastapi import FastAPI
-from app.api.tasks import router as task_router
 import uvicorn
+
+from app.api.tasks import router as task_router
+from app.utils.logger import logger
 
 app = FastAPI(title="Todo CLI + API")
 
 app.include_router(task_router, prefix="/tasks", tags=["Tasks"])
 
 
+@app.on_event("startup")
+def on_startup():
+    """
+    Event triggered when the FastAPI application starts.
+
+    Used for initializing resources, logging startup, etc.
+    """
+    logger.info("APP: FastAPI application starting up")
+
+
+@app.on_event("shutdown")
+def on_shutdown():
+    """
+    Event triggered when the FastAPI application shuts down.
+
+    Used for cleanup activities.
+    """
+    logger.info("APP: FastAPI application shutting down")
+
+
 def start():
     """
-    Entry point to start FastAPI server via uv script.
+    Entry point to start the FastAPI server.
+
+    This function is used by CLI (`start-api`) to launch the API server.
+
+    Raises:
+        Exception: If server fails to start.
     """
-    uvicorn.run("app.main:app", host="127.0.0.1", port=8000, reload=True)
+    try:
+        logger.info("APP: Starting FastAPI server on http://127.0.0.1:8000")
+
+        uvicorn.run(
+            "app.main:app",
+            host="127.0.0.1",
+            port=8000,
+            reload=True
+        )
+
+    except Exception as e:
+        logger.error(f"APP: Failed to start server | error={str(e)}")
+        raise

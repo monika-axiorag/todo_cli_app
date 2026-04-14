@@ -1,35 +1,107 @@
 import sys
 from app.services import task_service
+from app.utils.logger import logger
+
+
+def print_help():
+    """
+    Display CLI usage instructions.
+    """
+    help_text = """
+Usage:
+    todocli add "task title"
+    todocli add-multi "task1" "task2"
+    todocli list
+    todocli complete <task_id>
+"""
+    print(help_text)
 
 
 def main():
     """
-    CLI entrypoint.
+    CLI entrypoint for Todo application.
+
+    Handles command-line arguments and routes commands
+    to appropriate service functions.
+
+    Raises:
+        SystemExit: For invalid usage.
     """
-    command = sys.argv[1]
+    try:
+        if len(sys.argv) < 2:
+            logger.warning("CLI: No command provided")
+            print_help()
+            return
 
-    if command == "add":
-        title = " ".join(sys.argv[2:])
-        task = task_service.add_task(title)
-        print("Added:", task)
+        command = sys.argv[1]
 
-    elif command == "add-multi":
-        titles = sys.argv[2:]
-        tasks = task_service.add_multiple_tasks(titles)
-        print("Added:", tasks)
+        logger.info(f"CLI: Command received | command={command}")
 
-    elif command == "list":
-        tasks = task_service.get_all_tasks()
-        for t in tasks:
-            print(t)
+        # ---------------- ADD ----------------
+        if command == "add":
+            if len(sys.argv) < 3:
+                logger.warning("CLI: Missing task title for add")
+                print("Error: Task title required")
+                return
 
-    elif command == "complete":
-        task_id = sys.argv[2]
-        task = task_service.complete_task(task_id)
-        print("Completed:", task)
+            title = " ".join(sys.argv[2:])
+            task = task_service.add_task(title)
 
-    else:
-        print("Unknown command")
+            print(f"✅ Task added: {task['id']} | {task['title']}")
+
+        # ---------------- ADD MULTI ----------------
+        elif command == "add-multi":
+            if len(sys.argv) < 3:
+                logger.warning("CLI: Missing titles for add-multi")
+                print("Error: At least one task title required")
+                return
+
+            titles = sys.argv[2:]
+            tasks = task_service.add_multiple_tasks(titles)
+
+            print(f"✅ {len(tasks)} tasks added")
+            for t in tasks:
+                print(f"- {t['id']} | {t['title']}")
+
+        # ---------------- LIST ----------------
+        elif command == "list":
+            tasks = task_service.get_all_tasks()
+
+            if not tasks:
+                print("📭 No tasks found")
+                return
+
+            print("📋 Tasks:")
+            for t in tasks:
+                status = "✅" if t["completed"] else "❌"
+                print(f"{status} {t['id']} | {t['title']}")
+
+        # ---------------- COMPLETE ----------------
+        elif command == "complete":
+            if len(sys.argv) < 3:
+                logger.warning("CLI: Missing task_id for complete")
+                print("Error: Task ID required")
+                return
+
+            task_id = sys.argv[2]
+            task = task_service.complete_task(task_id)
+
+            if not task:
+                logger.warning(f"CLI: Task not found | id={task_id}")
+                print("❌ Task not found")
+                return
+
+            print(f"✅ Task completed: {task['id']}")
+
+        # ---------------- UNKNOWN ----------------
+        else:
+            logger.warning(f"CLI: Unknown command | command={command}")
+            print("❌ Unknown command")
+            print_help()
+
+    except Exception as e:
+        logger.error(f"CLI: Unexpected error | error={str(e)}")
+        print("❌ Something went wrong. Check logs for details.")
 
 
 if __name__ == "__main__":
