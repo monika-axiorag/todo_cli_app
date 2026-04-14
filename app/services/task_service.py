@@ -4,6 +4,10 @@ from typing import List, Optional, Dict
 from app.storage.file_store import load_tasks, save_tasks
 from app.utils.logger import logger
 
+def generate_id(tasks):
+    if not tasks:
+        return 1
+    return max(task["id"] for task in tasks) + 1
 
 def add_task(title: str) -> Dict:
     """
@@ -22,9 +26,9 @@ def add_task(title: str) -> Dict:
         logger.info(f"SERVICE: Adding task | title='{title}'")
 
         tasks = load_tasks()
-
+        new_id = generate_id(tasks)
         new_task = {
-            "id": str(uuid.uuid4()),
+            "id": str(new_id),
             "title": title,
             "completed": False
         }
@@ -58,10 +62,10 @@ def add_multiple_tasks(titles: List[str]) -> List[Dict]:
 
         tasks = load_tasks()
         new_tasks = []
-
+        new_id = generate_id(tasks) 
         for title in titles:
             task = {
-                "id": str(uuid.uuid4()),
+                "id": str(new_id),
                 "title": title,
                 "completed": False
             }

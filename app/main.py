@@ -3,6 +3,13 @@ import uvicorn
 
 from app.api.tasks import router as task_router
 from app.utils.logger import logger
+from app.db.session import engine
+from app.models.task import Task
+from app.db.session import get_db
+from app.db.base import Base
+
+# Create tables
+Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="Todo CLI + API")
 
