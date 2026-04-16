@@ -3,5 +3,10 @@
         "id": "1",
         "title": "Buy milk",
         "completed": false
+    },
+    {
+        "id": "2",
+        "title": "buy groceries",
+        "completed": false
     }
 ]

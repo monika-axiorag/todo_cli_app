@@ -7,7 +7,7 @@ from app.utils.logger import logger
 def generate_id(tasks):
     if not tasks:
         return 1
-    return max(task["id"] for task in tasks) + 1
+    return max(int(task["id"]) for task in tasks) + 1
 
 def add_task(title: str) -> Dict:
     """

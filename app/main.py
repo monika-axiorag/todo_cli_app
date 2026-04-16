@@ -2,18 +2,23 @@ from fastapi import FastAPI
 import uvicorn
 
 from app.api.tasks import router as task_router
+from app.api.tasks_db import router as task_db_router
 from app.utils.logger import logger
 from app.db.session import engine
 from app.models.task import Task
-from app.db.session import get_db
 from app.db.base import Base
+
+# Ensure database schema exists before table creation.
+with engine.begin() as conn:
+    conn.exec_driver_sql("CREATE SCHEMA IF NOT EXISTS todo")
 
 # Create tables
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="Todo CLI + API")
 
-app.include_router(task_router, prefix="/tasks", tags=["Tasks"])
+app.include_router(task_router, prefix="/tasks/file", tags=["File Tasks"])
+app.include_router(task_db_router, prefix="/tasks/db", tags=["DB Tasks"])
 
 
 @app.on_event("startup")
