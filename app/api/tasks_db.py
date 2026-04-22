@@ -2,66 +2,67 @@ from fastapi import APIRouter, Depends, HTTPException
 from typing import List
 from sqlalchemy.orm import Session
 
-from app.schemas.task import TaskCreate, TaskMultiCreate, TaskResponse
+from app.schemas.task import TaskCreate, TaskMultiCreate, UserTaskResponse
 from app.services import task_db_service
+from app.dependencies import get_current_user
 from app.db.session import get_db
 from app.utils.logger import logger
 
 router = APIRouter()
 
 
-@router.post("/", response_model=TaskResponse)
-def create_task(task: TaskCreate, db: Session = Depends(get_db)):
-    """Create a new DB-backed task."""
+@router.post("/", response_model=UserTaskResponse)
+def create_task(task: TaskCreate, current_user = Depends(get_current_user), db: Session = Depends(get_db)):
+    """Create or reference a task for the current user."""
     try:
-        logger.info(f"DB API: Creating task with title='{task.title}'")
-        result = task_db_service.add_task(db, task.title)
-        logger.info(f"DB API: Task created successfully with id={result.get('id')}")
+        logger.info(f"DB API: Creating task for user | user_id={current_user.id} | title='{task.title}'")
+        result = task_db_service.add_task(db, current_user.id, task.title, task.description)
+        logger.info(f"DB API: Task created/referenced for user | user_id={current_user.id} | task_id={result.get('id')}")
         return result
     except Exception as e:
-        logger.error(f"DB API: Failed to create task | error={str(e)}")
-        raise HTTPException(status_code=500, detail="Failed to create DB task")
+        logger.error(f"DB API: Failed to create task for user | user_id={current_user.id} | error={str(e)}")
+        raise HTTPException(status_code=500, detail="Failed to create task")
 
 
-@router.post("/bulk", response_model=List[TaskResponse])
-def create_multiple_tasks(tasks: TaskMultiCreate, db: Session = Depends(get_db)):
-    """Create multiple DB-backed tasks."""
+@router.post("/bulk", response_model=List[UserTaskResponse])
+def create_multiple_tasks(tasks: TaskMultiCreate, current_user = Depends(get_current_user), db: Session = Depends(get_db)):
+    """Add multiple tasks for the current user."""
     try:
-        logger.info(f"DB API: Creating multiple tasks | count={len(tasks.titles)}")
-        result = task_db_service.add_multiple_tasks(db, tasks.titles)
-        logger.info(f"DB API: Successfully created {len(result)} DB tasks")
+        logger.info(f"DB API: Creating multiple tasks for user | user_id={current_user.id} | count={len(tasks.titles)}")
+        result = task_db_service.add_multiple_tasks(db, current_user.id, tasks.titles)
+        logger.info(f"DB API: Successfully added {len(result)} tasks for user | user_id={current_user.id}")
         return result
     except Exception as e:
-        logger.error(f"DB API: Failed to create multiple tasks | error={str(e)}")
-        raise HTTPException(status_code=500, detail="Failed to create DB tasks")
+        logger.error(f"DB API: Failed to create multiple tasks | user_id={current_user.id} | error={str(e)}")
+        raise HTTPException(status_code=500, detail="Failed to create tasks")
 
 
-@router.get("/", response_model=List[TaskResponse])
-def get_tasks(db: Session = Depends(get_db)):
-    """Retrieve all DB-backed tasks."""
+@router.get("/", response_model=List[UserTaskResponse])
+def get_user_tasks(current_user = Depends(get_current_user), db: Session = Depends(get_db)):
+    """Retrieve all tasks for the current user."""
     try:
-        logger.info("DB API: Fetching all DB tasks")
-        result = task_db_service.get_all_tasks(db)
-        logger.info(f"DB API: Retrieved {len(result)} DB tasks")
+        logger.info(f"DB API: Fetching tasks for user | user_id={current_user.id}")
+        result = task_db_service.get_user_tasks_service(db, current_user.id)
+        logger.info(f"DB API: Retrieved {len(result)} tasks for user | user_id={current_user.id}")
         return result
     except Exception as e:
-        logger.error(f"DB API: Failed to fetch DB tasks | error={str(e)}")
-        raise HTTPException(status_code=500, detail="Failed to fetch DB tasks")
+        logger.error(f"DB API: Failed to fetch tasks for user | user_id={current_user.id} | error={str(e)}")
+        raise HTTPException(status_code=500, detail="Failed to fetch tasks")
 
 
-@router.patch("/{task_id}", response_model=TaskResponse)
-def complete_task(task_id: str, db: Session = Depends(get_db)):
-    """Mark a DB-backed task complete."""
+@router.patch("/{task_id}", response_model=UserTaskResponse)
+def complete_task(task_id: int, current_user = Depends(get_current_user), db: Session = Depends(get_db)):
+    """Mark a task as completed for the current user."""
     try:
-        logger.info(f"DB API: Completing DB task | id={task_id}")
-        task = task_db_service.complete_task(db, task_id)
-        if not task:
-            logger.warning(f"DB API: Task not found | id={task_id}")
-            raise HTTPException(status_code=404, detail="DB task not found")
-        logger.info(f"DB API: Task marked as completed | id={task_id}")
-        return task
+        logger.info(f"DB API: Completing task for user | user_id={current_user.id} | task_id={task_id}")
+        result = task_db_service.complete_task(db, current_user.id, task_id)
+        if not result:
+            logger.warning(f"DB API: Task not found for user | user_id={current_user.id} | task_id={task_id}")
+            raise HTTPException(status_code=404, detail="Task not found for user")
+        logger.info(f"DB API: Task marked as completed | user_id={current_user.id} | task_id={task_id}")
+        return result
     except HTTPException:
         raise
     except Exception as e:
-        logger.error(f"DB API: Failed to complete DB task | id={task_id} | error={str(e)}")
-        raise HTTPException(status_code=500, detail="Failed to complete DB task")
+        logger.error(f"DB API: Failed to complete task | user_id={current_user.id} | task_id={task_id} | error={str(e)}")
+        raise HTTPException(status_code=500, detail="Failed to complete task")

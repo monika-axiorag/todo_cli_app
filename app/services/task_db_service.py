@@ -2,46 +2,51 @@ from typing import List, Optional
 
 from sqlalchemy.orm import Session
 
-from app.storage.db_store import add_multiple_tasks as db_add_multiple_tasks
-from app.storage.db_store import add_task as db_add_task
-from app.storage.db_store import complete_task as db_complete_task
-from app.storage.db_store import get_all_tasks as db_get_all_tasks
+from app.storage.db_store import (
+    add_task_for_user,
+    add_multiple_tasks_for_user,
+    get_user_tasks,
+    complete_user_task,
+)
 from app.utils.logger import logger
 
 
-def _task_to_dict(task) -> dict:
+def _user_task_to_dict(user_task) -> dict:
+    """Convert UserTask ORM object to dictionary."""
     return {
-        "id": task.id,
-        "title": task.title,
-        "completed": task.completed,
+        "id": user_task.task_id,
+        "title": user_task.task.title,
+        "description": user_task.task.description,
+        "completed": user_task.completed,
+        "user_task_id": user_task.id,
     }
 
 
-def add_task(db: Session, title: str) -> dict:
-    """Create and persist a new task in the database."""
-    logger.info(f"DB SERVICE: Adding task | title='{title}'")
-    task = db_add_task(db, title)
-    return _task_to_dict(task)
+def add_task(db: Session, user_id: int, title: str, description: str = None) -> dict:
+    """Create or reference a task and add it to user's task list."""
+    logger.info(f"DB SERVICE: Adding task for user | user_id={user_id} | title='{title}'")
+    user_task = add_task_for_user(db, user_id, title, description)
+    return _user_task_to_dict(user_task)
 
 
-def add_multiple_tasks(db: Session, titles: List[str]) -> List[dict]:
-    """Create and persist multiple tasks in the database."""
-    logger.info(f"DB SERVICE: Adding multiple tasks | count={len(titles)}")
-    tasks = db_add_multiple_tasks(db, titles)
-    return [_task_to_dict(task) for task in tasks]
+def add_multiple_tasks(db: Session, user_id: int, titles: List[str]) -> List[dict]:
+    """Add multiple tasks for a user."""
+    logger.info(f"DB SERVICE: Adding multiple tasks for user | user_id={user_id} | count={len(titles)}")
+    user_tasks = add_multiple_tasks_for_user(db, user_id, titles)
+    return [_user_task_to_dict(ut) for ut in user_tasks]
 
 
-def get_all_tasks(db: Session) -> List[dict]:
-    """Return all tasks from the database."""
-    logger.info("DB SERVICE: Fetching all tasks")
-    tasks = db_get_all_tasks(db)
-    return [_task_to_dict(task) for task in tasks]
+def get_user_tasks_service(db: Session, user_id: int) -> List[dict]:
+    """Get all tasks for a specific user."""
+    logger.info(f"DB SERVICE: Fetching tasks for user | user_id={user_id}")
+    user_tasks = get_user_tasks(db, user_id)
+    return [_user_task_to_dict(ut) for ut in user_tasks]
 
 
-def complete_task(db: Session, task_id: str) -> Optional[dict]:
-    """Mark a database task as completed."""
-    logger.info(f"DB SERVICE: Completing task | id={task_id}")
-    task = db_complete_task(db, task_id)
-    if not task:
+def complete_task(db: Session, user_id: int, task_id: int) -> Optional[dict]:
+    """Mark a task as completed for a user."""
+    logger.info(f"DB SERVICE: Completing task | user_id={user_id} | task_id={task_id}")
+    user_task = complete_user_task(db, user_id, task_id)
+    if not user_task:
         return None
-    return _task_to_dict(task)
+    return _user_task_to_dict(user_task)

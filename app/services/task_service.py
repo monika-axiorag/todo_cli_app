@@ -1,139 +1,76 @@
-import uuid
-from typing import List, Optional, Dict
+from typing import List, Dict,Optional
 
-from app.storage.file_store import load_tasks, save_tasks
+from app.storage.file_store import (
+    add_task_for_user,
+    add_multiple_tasks_for_user,
+    get_user_tasks,
+    complete_user_task,
+)
 from app.utils.logger import logger
 
-def generate_id(tasks):
-    if not tasks:
-        return 1
-    return max(int(task["id"]) for task in tasks) + 1
 
-def add_task(title: str) -> Dict:
-    """
-    Add a single task.
+def _convert_user_task(ut_data: Dict, task_data: Dict = None) -> Dict:
+    """Convert file storage format to service format."""
+    return {
+        "id": ut_data["task_id"],
+        "title": task_data.get("title") if task_data else "Unknown",
+        "description": task_data.get("description") if task_data else None,
+        "completed": ut_data["completed"],
+        "user_task_id": ut_data["id"],
+    }
 
-    Args:
-        title (str): Title of the task.
 
-    Returns:
-        Dict: Created task.
-
-    Raises:
-        Exception: If task creation fails.
-    """
+def add_task(user_id: int, title: str, description: str = None) -> Dict:
+    """Add a task for a user."""
     try:
-        logger.info(f"SERVICE: Adding task | title='{title}'")
-
-        tasks = load_tasks()
-        new_id = generate_id(tasks)
-        new_task = {
-            "id": str(new_id),
-            "title": title,
-            "completed": False
-        }
-
-        tasks.append(new_task)
-        save_tasks(tasks)
-
-        logger.info(f"SERVICE: Task created | id={new_task['id']}")
-        return new_task
+        logger.info(f"SERVICE: Adding task for user | user_id={user_id} | title='{title}'")
+        user_task = add_task_for_user(user_id, title, description)
+        logger.info(f"SERVICE: Task added | user_id={user_id} | task_id={user_task['task_id']}")
+        return user_task
 
     except Exception as e:
         logger.error(f"SERVICE: Failed to add task | error={str(e)}")
         raise
 
 
-def add_multiple_tasks(titles: List[str]) -> List[Dict]:
-    """
-    Add multiple tasks efficiently.
-
-    Args:
-        titles (List[str]): List of task titles.
-
-    Returns:
-        List[Dict]: List of created tasks.
-
-    Raises:
-        Exception: If bulk creation fails.
-    """
+def add_multiple_tasks(user_id: int, titles: List[str]) -> List[Dict]:
+    """Add multiple tasks for a user."""
     try:
-        logger.info(f"SERVICE: Adding multiple tasks | count={len(titles)}")
-
-        tasks = load_tasks()
-        new_tasks = []
-        new_id = generate_id(tasks) 
-        for title in titles:
-            task = {
-                "id": str(new_id),
-                "title": title,
-                "completed": False
-            }
-            tasks.append(task)
-            new_tasks.append(task)
-
-        save_tasks(tasks)
-
-        logger.info(f"SERVICE: Bulk tasks created | count={len(new_tasks)}")
-        return new_tasks
+        logger.info(f"SERVICE: Adding multiple tasks for user | user_id={user_id} | count={len(titles)}")
+        user_tasks = add_multiple_tasks_for_user(user_id, titles)
+        logger.info(f"SERVICE: Multiple tasks added | user_id={user_id} | count={len(user_tasks)}")
+        return user_tasks
 
     except Exception as e:
         logger.error(f"SERVICE: Failed to add multiple tasks | error={str(e)}")
         raise
 
 
-def get_all_tasks() -> List[Dict]:
-    """
-    Retrieve all tasks.
-
-    Returns:
-        List[Dict]: List of tasks.
-
-    Raises:
-        Exception: If retrieval fails.
-    """
+def get_user_tasks_service(user_id: int) -> List[Dict]:
+    """Get all tasks for a user."""
     try:
-        logger.info("SERVICE: Fetching all tasks")
-
-        tasks = load_tasks()
-
-        logger.info(f"SERVICE: Retrieved tasks | count={len(tasks)}")
-        return tasks
+        logger.info(f"SERVICE: Fetching tasks for user | user_id={user_id}")
+        user_tasks = get_user_tasks(user_id)
+        logger.info(f"SERVICE: Retrieved tasks | user_id={user_id} | count={len(user_tasks)}")
+        return user_tasks
 
     except Exception as e:
-        logger.error(f"SERVICE: Failed to fetch tasks | error={str(e)}")
+        logger.error(f"SERVICE: Failed to fetch user tasks | error={str(e)}")
         raise
 
 
-def complete_task(task_id: str) -> Optional[Dict]:
-    """
-    Mark a task as completed.
-
-    Args:
-        task_id (str): Task ID.
-
-    Returns:
-        Optional[Dict]: Updated task if found, else None.
-
-    Raises:
-        Exception: If update fails.
-    """
+def complete_task(user_id: int, task_id: int) -> Dict:
+    """Mark a task as completed for a user."""
     try:
-        logger.info(f"SERVICE: Completing task | id={task_id}")
-
-        tasks = load_tasks()
-
-        for task in tasks:
-            if task["id"] == task_id:
-                task["completed"] = True
-                save_tasks(tasks)
-
-                logger.info(f"SERVICE: Task completed | id={task_id}")
-                return task
-
-        logger.warning(f"SERVICE: Task not found | id={task_id}")
-        return None
+        logger.info(f"SERVICE: Completing task | user_id={user_id} | task_id={task_id}")
+        user_task = complete_user_task(user_id, task_id)
+        if user_task:
+            logger.info(f"SERVICE: Task completed | user_id={user_id} | task_id={task_id}")
+            return user_task
+        else:
+            logger.warning(f"SERVICE: Task not found | user_id={user_id} | task_id={task_id}")
+            return None
 
     except Exception as e:
-        logger.error(f"SERVICE: Failed to complete task | id={task_id} | error={str(e)}")
+        logger.error(f"SERVICE: Failed to complete task | error={str(e)}")
         raise
