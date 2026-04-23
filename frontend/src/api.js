@@ -1,9 +1,7 @@
-// src/api.js
-
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: "http://127.0.0.1:8000",
+  baseURL: "http://localhost:8000",
 });
 
 API.interceptors.request.use((config) => {
@@ -15,5 +13,43 @@ API.interceptors.request.use((config) => {
 
   return config;
 });
+
+API.interceptors.response.use(
+  (response) => response,
+  async (error) => {
+    const originalRequest = error.config;
+
+    if (
+      error.response.status === 401 &&
+      !originalRequest._retry
+    ) {
+      originalRequest._retry = true;
+
+      try {
+        const refreshToken =
+          localStorage.getItem("refresh_token");
+
+        const res = await axios.post(
+            `http://localhost:8000/auth/refresh?refresh_token=${refreshToken}`
+          );
+
+        localStorage.setItem(
+          "token",
+          res.data.access_token
+        );
+
+        originalRequest.headers.Authorization =
+          `Bearer ${res.data.access_token}`;
+
+        return API(originalRequest);
+      } catch (err) {
+        localStorage.clear();
+        window.location.href = "/login";
+      }
+    }
+
+    return Promise.reject(error);
+  }
+);
 
 export default API;

@@ -15,21 +15,22 @@ export default function Login() {
   const [loading, setLoading] = useState(false);
 
   const handleLogin = async () => {
-    try {
-      setLoading(true);
+  try {
+    setLoading(true);
 
-      const res = await API.post("/auth/login", form);
+    const res = await API.post("/auth/login", form);
 
-      localStorage.setItem("token", res.data.access_token);
-      localStorage.setItem("user", JSON.stringify(res.data.user));
+    localStorage.setItem("token", res.data.access_token);
+    localStorage.setItem("refresh_token", res.data.refresh_token);
+    localStorage.setItem("user", JSON.stringify(res.data.user));
 
-      navigate("/dashboard");
-    } catch (err) {
-      alert("Invalid username or password");
-    } finally {
-      setLoading(false);
-    }
-  };
+    navigate("/dashboard");
+  } catch (err) {
+    alert("Invalid username or password");
+  } finally {
+    setLoading(false);
+  }
+};
 
   return (
     <div className="auth-page">

@@ -686,3 +686,835 @@ tasks
 2026-04-22 08:24:40,496 | INFO | todocliapp | USER API: User stats retrieved | user_id=4, total=2, completed=1
 2026-04-22 08:24:40,496 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/auth/4/stats - Status: 200 - Time: 0.0160s - IP: 127.0.0.1
 2026-04-22 08:24:56,708 | INFO | todocliapp | APP: FastAPI application shutting down
+2026-04-22 09:14:40,452 | INFO | todocliapp | APP: Starting FastAPI server on http://127.0.0.1:8000
+2026-04-22 09:14:42,936 | INFO | todocliapp | APP: FastAPI application starting up
+2026-04-22 09:14:46,650 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/ - Status: 404 - Time: 0.0020s - IP: 127.0.0.1
+2026-04-22 09:14:46,820 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/favicon.ico - Status: 404 - Time: 0.0030s - IP: 127.0.0.1
+2026-04-22 09:14:51,677 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/docs - Status: 200 - Time: 0.0020s - IP: 127.0.0.1
+2026-04-22 09:14:51,875 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/openapi.json - Status: 200 - Time: 0.0780s - IP: 127.0.0.1
+2026-04-22 09:16:38,777 | INFO | todocliapp | AUTH: User registration attempt | username=akshay
+2026-04-22 09:16:39,205 | INFO | todocliapp | USER SERVICE: Creating user | username=akshay
+2026-04-22 09:16:39,226 | INFO | todocliapp | USER SERVICE: User created | id=5, username=akshay
+2026-04-22 09:16:39,226 | INFO | todocliapp | AUTH: User registered successfully | user_id=5
+2026-04-22 09:16:39,226 | INFO | todocliapp | REQUEST: POST http://127.0.0.1:8000/auth/register - Status: 200 - Time: 0.4639s - IP: 127.0.0.1
+2026-04-22 09:17:09,551 | INFO | todocliapp | AUTH: Login attempt | username=akshay
+2026-04-22 09:17:09,978 | INFO | todocliapp | AUTH: JWT token created for user_id=5
+2026-04-22 09:17:09,978 | INFO | todocliapp | AUTH: User logged in successfully | user_id=5
+2026-04-22 09:17:09,981 | INFO | todocliapp | REQUEST: POST http://127.0.0.1:8000/auth/login - Status: 200 - Time: 0.4397s - IP: 127.0.0.1
+2026-04-22 09:17:38,705 | INFO | todocliapp | USER API: Fetching user | id=5
+2026-04-22 09:17:38,711 | INFO | todocliapp | USER API: User retrieved | id=5
+2026-04-22 09:17:38,713 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/auth/5 - Status: 200 - Time: 0.0166s - IP: 127.0.0.1
+2026-04-22 09:18:00,295 | INFO | todocliapp | AUTH: JWT token decoded successfully | user_id=5
+2026-04-22 09:18:00,299 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-22 09:18:00,300 | INFO | todocliapp | DB API: Creating task for user | user_id=5 | title='Buy milk'
+2026-04-22 09:18:00,301 | INFO | todocliapp | DB SERVICE: Adding task for user | user_id=5 | title='Buy milk'
+2026-04-22 09:18:00,322 | INFO | todocliapp | DB STORAGE: New task created | title=Buy milk | id=6
+2026-04-22 09:18:00,346 | INFO | todocliapp | DB STORAGE: UserTask created | user_id=5 | task_id=6
+2026-04-22 09:18:00,353 | INFO | todocliapp | DB API: Task created/referenced for user | user_id=5 | task_id=6
+2026-04-22 09:18:00,354 | INFO | todocliapp | REQUEST: POST http://127.0.0.1:8000/tasks/db/ - Status: 200 - Time: 0.0680s - IP: 127.0.0.1
+2026-04-22 09:20:10,327 | INFO | todocliapp | AUTH: JWT token decoded successfully | user_id=5
+2026-04-22 09:20:10,337 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-22 09:20:10,339 | INFO | todocliapp | DB API: Creating multiple tasks for user | user_id=5 | count=2
+2026-04-22 09:20:10,339 | INFO | todocliapp | DB SERVICE: Adding multiple tasks for user | user_id=5 | count=2
+2026-04-22 09:20:10,344 | INFO | todocliapp | DB STORAGE: Task already exists | title=Buy milk | id=6
+2026-04-22 09:20:10,364 | INFO | todocliapp | DB STORAGE: New task created | title=Read book | id=7
+2026-04-22 09:20:10,370 | INFO | todocliapp | DB STORAGE: Bulk user-tasks created | user_id=5 | count=1
+2026-04-22 09:20:10,375 | INFO | todocliapp | DB API: Successfully added 1 tasks for user | user_id=5
+2026-04-22 09:20:10,377 | INFO | todocliapp | REQUEST: POST http://127.0.0.1:8000/tasks/db/bulk - Status: 200 - Time: 0.0593s - IP: 127.0.0.1
+2026-04-22 09:22:51,173 | INFO | todocliapp | AUTH: JWT token decoded successfully | user_id=5
+2026-04-22 09:22:51,176 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-22 09:22:51,177 | INFO | todocliapp | DB API: Creating multiple tasks for user | user_id=5 | count=4
+2026-04-22 09:22:51,178 | INFO | todocliapp | DB SERVICE: Adding multiple tasks for user | user_id=5 | count=4
+2026-04-22 09:22:51,180 | INFO | todocliapp | DB STORAGE: Task already exists | title=Buy milk | id=6
+2026-04-22 09:22:51,186 | INFO | todocliapp | DB STORAGE: Task already exists | title=Read book | id=7
+2026-04-22 09:22:51,206 | INFO | todocliapp | DB STORAGE: New task created | title=go to gym | id=8
+2026-04-22 09:22:51,220 | INFO | todocliapp | DB STORAGE: New task created | title=go to movie | id=9
+2026-04-22 09:22:51,229 | INFO | todocliapp | DB STORAGE: Bulk user-tasks created | user_id=5 | count=2
+2026-04-22 09:22:51,236 | INFO | todocliapp | DB API: Successfully added 2 tasks for user | user_id=5
+2026-04-22 09:22:51,238 | INFO | todocliapp | REQUEST: POST http://127.0.0.1:8000/tasks/db/bulk - Status: 200 - Time: 0.0696s - IP: 127.0.0.1
+2026-04-22 09:23:46,037 | INFO | todocliapp | AUTH: JWT token decoded successfully | user_id=5
+2026-04-22 09:23:46,040 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-22 09:23:46,041 | INFO | todocliapp | DB API: Completing task for user | user_id=5 | task_id=8
+2026-04-22 09:23:46,043 | INFO | todocliapp | DB SERVICE: Completing task | user_id=5 | task_id=8
+2026-04-22 09:23:46,053 | INFO | todocliapp | DB STORAGE: UserTask completed | user_id=5 | task_id=8
+2026-04-22 09:23:46,056 | INFO | todocliapp | DB API: Task marked as completed | user_id=5 | task_id=8
+2026-04-22 09:23:46,058 | INFO | todocliapp | REQUEST: PATCH http://127.0.0.1:8000/tasks/db/8 - Status: 200 - Time: 0.0360s - IP: 127.0.0.1
+2026-04-22 09:24:18,100 | INFO | todocliapp | USER API: Fetching user stats | user_id=5
+2026-04-22 09:24:18,110 | INFO | todocliapp | USER API: User stats retrieved | user_id=5, total=4, completed=1
+2026-04-22 09:24:18,111 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/auth/5/stats - Status: 200 - Time: 0.0170s - IP: 127.0.0.1
+2026-04-22 09:27:11,679 | INFO | todocliapp | REQUEST: OPTIONS http://127.0.0.1:8000/auth/register - Status: 200 - Time: 0.0010s - IP: 127.0.0.1
+2026-04-22 09:27:11,691 | INFO | todocliapp | AUTH: User registration attempt | username=rushikesh
+2026-04-22 09:27:12,108 | INFO | todocliapp | USER SERVICE: Creating user | username=rushikesh
+2026-04-22 09:27:12,116 | INFO | todocliapp | USER SERVICE: User created | id=6, username=rushikesh
+2026-04-22 09:27:12,116 | INFO | todocliapp | AUTH: User registered successfully | user_id=6
+2026-04-22 09:27:12,118 | INFO | todocliapp | REQUEST: POST http://127.0.0.1:8000/auth/register - Status: 200 - Time: 0.4332s - IP: 127.0.0.1
+2026-04-22 09:27:35,248 | INFO | todocliapp | REQUEST: OPTIONS http://127.0.0.1:8000/auth/login - Status: 200 - Time: 0.0000s - IP: 127.0.0.1
+2026-04-22 09:27:35,259 | INFO | todocliapp | AUTH: Login attempt | username=rushikesh
+2026-04-22 09:27:35,657 | INFO | todocliapp | AUTH: JWT token created for user_id=6
+2026-04-22 09:27:35,658 | INFO | todocliapp | AUTH: User logged in successfully | user_id=6
+2026-04-22 09:27:35,659 | INFO | todocliapp | REQUEST: POST http://127.0.0.1:8000/auth/login - Status: 200 - Time: 0.4041s - IP: 127.0.0.1
+2026-04-22 09:27:35,709 | INFO | todocliapp | REQUEST: OPTIONS http://127.0.0.1:8000/tasks/db - Status: 200 - Time: 0.0000s - IP: 127.0.0.1
+2026-04-22 09:27:35,713 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db - Status: 307 - Time: 0.0010s - IP: 127.0.0.1
+2026-04-22 09:27:35,723 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db - Status: 307 - Time: 0.0060s - IP: 127.0.0.1
+2026-04-22 09:27:35,725 | INFO | todocliapp | REQUEST: OPTIONS http://127.0.0.1:8000/tasks/db/ - Status: 200 - Time: 0.0020s - IP: 127.0.0.1
+2026-04-22 09:27:35,729 | INFO | todocliapp | REQUEST: OPTIONS http://127.0.0.1:8000/tasks/db/ - Status: 200 - Time: 0.0010s - IP: 127.0.0.1
+2026-04-22 09:27:35,735 | INFO | todocliapp | AUTH: JWT token decoded successfully | user_id=6
+2026-04-22 09:27:35,738 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=6 | username=rushikesh
+2026-04-22 09:27:35,740 | INFO | todocliapp | DB API: Fetching tasks for user | user_id=6
+2026-04-22 09:27:35,740 | INFO | todocliapp | DB SERVICE: Fetching tasks for user | user_id=6
+2026-04-22 09:27:35,744 | INFO | todocliapp | DB STORAGE: Loaded user tasks | user_id=6 | count=0
+2026-04-22 09:27:35,744 | INFO | todocliapp | DB API: Retrieved 0 tasks for user | user_id=6
+2026-04-22 09:27:35,745 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db/ - Status: 200 - Time: 0.0140s - IP: 127.0.0.1
+2026-04-22 09:27:35,754 | INFO | todocliapp | AUTH: JWT token decoded successfully | user_id=6
+2026-04-22 09:27:35,756 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=6 | username=rushikesh
+2026-04-22 09:27:35,757 | INFO | todocliapp | REQUEST: OPTIONS http://127.0.0.1:8000/auth/6/stats - Status: 200 - Time: 0.0040s - IP: 127.0.0.1
+2026-04-22 09:27:35,757 | INFO | todocliapp | DB API: Fetching tasks for user | user_id=6
+2026-04-22 09:27:35,758 | INFO | todocliapp | DB SERVICE: Fetching tasks for user | user_id=6
+2026-04-22 09:27:35,761 | INFO | todocliapp | DB STORAGE: Loaded user tasks | user_id=6 | count=0
+2026-04-22 09:27:35,763 | INFO | todocliapp | DB API: Retrieved 0 tasks for user | user_id=6
+2026-04-22 09:27:35,765 | INFO | todocliapp | USER API: Fetching user stats | user_id=6
+2026-04-22 09:27:35,767 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db/ - Status: 200 - Time: 0.0160s - IP: 127.0.0.1
+2026-04-22 09:27:35,830 | INFO | todocliapp | USER API: User stats retrieved | user_id=6, total=0, completed=0
+2026-04-22 09:27:35,832 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/auth/6/stats - Status: 200 - Time: 0.0720s - IP: 127.0.0.1
+2026-04-22 09:27:35,840 | INFO | todocliapp | USER API: Fetching user stats | user_id=6
+2026-04-22 09:27:35,845 | INFO | todocliapp | USER API: User stats retrieved | user_id=6, total=0, completed=0
+2026-04-22 09:27:35,846 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/auth/6/stats - Status: 200 - Time: 0.0103s - IP: 127.0.0.1
+2026-04-22 09:27:55,608 | INFO | todocliapp | AUTH: Login attempt | username=akshay
+2026-04-22 09:27:55,990 | INFO | todocliapp | AUTH: JWT token created for user_id=5
+2026-04-22 09:27:55,991 | INFO | todocliapp | AUTH: User logged in successfully | user_id=5
+2026-04-22 09:27:55,993 | INFO | todocliapp | REQUEST: POST http://127.0.0.1:8000/auth/login - Status: 200 - Time: 0.3880s - IP: 127.0.0.1
+2026-04-22 09:27:56,009 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db - Status: 307 - Time: 0.0000s - IP: 127.0.0.1
+2026-04-22 09:27:56,014 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db - Status: 307 - Time: 0.0010s - IP: 127.0.0.1
+2026-04-22 09:27:56,023 | INFO | todocliapp | AUTH: JWT token decoded successfully | user_id=5
+2026-04-22 09:27:56,027 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-22 09:27:56,028 | INFO | todocliapp | DB API: Fetching tasks for user | user_id=5
+2026-04-22 09:27:56,029 | INFO | todocliapp | DB SERVICE: Fetching tasks for user | user_id=5
+2026-04-22 09:27:56,031 | INFO | todocliapp | DB STORAGE: Loaded user tasks | user_id=5 | count=4
+2026-04-22 09:27:56,039 | INFO | todocliapp | DB API: Retrieved 4 tasks for user | user_id=5
+2026-04-22 09:27:56,041 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db/ - Status: 200 - Time: 0.0200s - IP: 127.0.0.1
+2026-04-22 09:27:56,049 | INFO | todocliapp | REQUEST: OPTIONS http://127.0.0.1:8000/auth/5/stats - Status: 200 - Time: 0.0000s - IP: 127.0.0.1
+2026-04-22 09:27:56,050 | INFO | todocliapp | AUTH: JWT token decoded successfully | user_id=5
+2026-04-22 09:27:56,053 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-22 09:27:56,055 | INFO | todocliapp | DB API: Fetching tasks for user | user_id=5
+2026-04-22 09:27:56,057 | INFO | todocliapp | DB SERVICE: Fetching tasks for user | user_id=5
+2026-04-22 09:27:56,061 | INFO | todocliapp | DB STORAGE: Loaded user tasks | user_id=5 | count=4
+2026-04-22 09:27:56,064 | INFO | todocliapp | USER API: Fetching user stats | user_id=5
+2026-04-22 09:27:56,073 | INFO | todocliapp | USER API: User stats retrieved | user_id=5, total=4, completed=1
+2026-04-22 09:27:56,076 | INFO | todocliapp | DB API: Retrieved 4 tasks for user | user_id=5
+2026-04-22 09:27:56,077 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/auth/5/stats - Status: 200 - Time: 0.0200s - IP: 127.0.0.1
+2026-04-22 09:27:56,080 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db/ - Status: 200 - Time: 0.0350s - IP: 127.0.0.1
+2026-04-22 09:27:56,092 | INFO | todocliapp | USER API: Fetching user stats | user_id=5
+2026-04-22 09:27:56,099 | INFO | todocliapp | USER API: User stats retrieved | user_id=5, total=4, completed=1
+2026-04-22 09:27:56,100 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/auth/5/stats - Status: 200 - Time: 0.0110s - IP: 127.0.0.1
+2026-04-22 09:28:30,842 | INFO | todocliapp | REQUEST: OPTIONS http://127.0.0.1:8000/tasks/db/9 - Status: 200 - Time: 0.0010s - IP: 127.0.0.1
+2026-04-22 09:28:30,851 | INFO | todocliapp | AUTH: JWT token decoded successfully | user_id=5
+2026-04-22 09:28:30,856 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-22 09:28:30,857 | INFO | todocliapp | DB API: Completing task for user | user_id=5 | task_id=9
+2026-04-22 09:28:30,858 | INFO | todocliapp | DB SERVICE: Completing task | user_id=5 | task_id=9
+2026-04-22 09:28:30,871 | INFO | todocliapp | DB STORAGE: UserTask completed | user_id=5 | task_id=9
+2026-04-22 09:28:30,876 | INFO | todocliapp | DB API: Task marked as completed | user_id=5 | task_id=9
+2026-04-22 09:28:30,879 | INFO | todocliapp | REQUEST: PATCH http://127.0.0.1:8000/tasks/db/9 - Status: 200 - Time: 0.0320s - IP: 127.0.0.1
+2026-04-22 09:28:30,888 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db - Status: 307 - Time: 0.0010s - IP: 127.0.0.1
+2026-04-22 09:28:30,897 | INFO | todocliapp | AUTH: JWT token decoded successfully | user_id=5
+2026-04-22 09:28:30,900 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-22 09:28:30,901 | INFO | todocliapp | DB API: Fetching tasks for user | user_id=5
+2026-04-22 09:28:30,901 | INFO | todocliapp | DB SERVICE: Fetching tasks for user | user_id=5
+2026-04-22 09:28:30,904 | INFO | todocliapp | DB STORAGE: Loaded user tasks | user_id=5 | count=4
+2026-04-22 09:28:30,914 | INFO | todocliapp | DB API: Retrieved 4 tasks for user | user_id=5
+2026-04-22 09:28:30,916 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db/ - Status: 200 - Time: 0.0220s - IP: 127.0.0.1
+2026-04-22 09:28:30,928 | INFO | todocliapp | USER API: Fetching user stats | user_id=5
+2026-04-22 09:28:30,937 | INFO | todocliapp | USER API: User stats retrieved | user_id=5, total=4, completed=2
+2026-04-22 09:28:30,940 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/auth/5/stats - Status: 200 - Time: 0.0150s - IP: 127.0.0.1
+2026-04-22 09:28:31,741 | INFO | todocliapp | REQUEST: OPTIONS http://127.0.0.1:8000/tasks/db/7 - Status: 200 - Time: 0.0010s - IP: 127.0.0.1
+2026-04-22 09:28:31,746 | INFO | todocliapp | AUTH: JWT token decoded successfully | user_id=5
+2026-04-22 09:28:31,749 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-22 09:28:31,750 | INFO | todocliapp | DB API: Completing task for user | user_id=5 | task_id=7
+2026-04-22 09:28:31,750 | INFO | todocliapp | DB SERVICE: Completing task | user_id=5 | task_id=7
+2026-04-22 09:28:31,757 | INFO | todocliapp | DB STORAGE: UserTask completed | user_id=5 | task_id=7
+2026-04-22 09:28:31,760 | INFO | todocliapp | DB API: Task marked as completed | user_id=5 | task_id=7
+2026-04-22 09:28:31,762 | INFO | todocliapp | REQUEST: PATCH http://127.0.0.1:8000/tasks/db/7 - Status: 200 - Time: 0.0180s - IP: 127.0.0.1
+2026-04-22 09:28:31,769 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db - Status: 307 - Time: 0.0010s - IP: 127.0.0.1
+2026-04-22 09:28:31,776 | INFO | todocliapp | AUTH: JWT token decoded successfully | user_id=5
+2026-04-22 09:28:31,778 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-22 09:28:31,779 | INFO | todocliapp | DB API: Fetching tasks for user | user_id=5
+2026-04-22 09:28:31,779 | INFO | todocliapp | DB SERVICE: Fetching tasks for user | user_id=5
+2026-04-22 09:28:31,782 | INFO | todocliapp | DB STORAGE: Loaded user tasks | user_id=5 | count=4
+2026-04-22 09:28:31,788 | INFO | todocliapp | DB API: Retrieved 4 tasks for user | user_id=5
+2026-04-22 09:28:31,790 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db/ - Status: 200 - Time: 0.0160s - IP: 127.0.0.1
+2026-04-22 09:28:31,800 | INFO | todocliapp | USER API: Fetching user stats | user_id=5
+2026-04-22 09:28:31,806 | INFO | todocliapp | USER API: User stats retrieved | user_id=5, total=4, completed=3
+2026-04-22 09:28:31,807 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/auth/5/stats - Status: 200 - Time: 0.0100s - IP: 127.0.0.1
+2026-04-22 09:28:32,573 | INFO | todocliapp | REQUEST: OPTIONS http://127.0.0.1:8000/tasks/db/6 - Status: 200 - Time: 0.0000s - IP: 127.0.0.1
+2026-04-22 09:28:32,581 | INFO | todocliapp | AUTH: JWT token decoded successfully | user_id=5
+2026-04-22 09:28:32,584 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-22 09:28:32,585 | INFO | todocliapp | DB API: Completing task for user | user_id=5 | task_id=6
+2026-04-22 09:28:32,585 | INFO | todocliapp | DB SERVICE: Completing task | user_id=5 | task_id=6
+2026-04-22 09:28:32,592 | INFO | todocliapp | DB STORAGE: UserTask completed | user_id=5 | task_id=6
+2026-04-22 09:28:32,596 | INFO | todocliapp | DB API: Task marked as completed | user_id=5 | task_id=6
+2026-04-22 09:28:32,598 | INFO | todocliapp | REQUEST: PATCH http://127.0.0.1:8000/tasks/db/6 - Status: 200 - Time: 0.0200s - IP: 127.0.0.1
+2026-04-22 09:28:32,605 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db - Status: 307 - Time: 0.0010s - IP: 127.0.0.1
+2026-04-22 09:28:32,613 | INFO | todocliapp | AUTH: JWT token decoded successfully | user_id=5
+2026-04-22 09:28:32,617 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-22 09:28:32,618 | INFO | todocliapp | DB API: Fetching tasks for user | user_id=5
+2026-04-22 09:28:32,618 | INFO | todocliapp | DB SERVICE: Fetching tasks for user | user_id=5
+2026-04-22 09:28:32,622 | INFO | todocliapp | DB STORAGE: Loaded user tasks | user_id=5 | count=4
+2026-04-22 09:28:32,631 | INFO | todocliapp | DB API: Retrieved 4 tasks for user | user_id=5
+2026-04-22 09:28:32,633 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db/ - Status: 200 - Time: 0.0220s - IP: 127.0.0.1
+2026-04-22 09:28:32,641 | INFO | todocliapp | USER API: Fetching user stats | user_id=5
+2026-04-22 09:28:32,646 | INFO | todocliapp | USER API: User stats retrieved | user_id=5, total=4, completed=4
+2026-04-22 09:28:32,648 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/auth/5/stats - Status: 200 - Time: 0.0100s - IP: 127.0.0.1
+2026-04-22 09:29:01,823 | INFO | todocliapp | AUTH: Login attempt | username=rushikesh
+2026-04-22 09:29:02,231 | INFO | todocliapp | AUTH: JWT token created for user_id=6
+2026-04-22 09:29:02,232 | INFO | todocliapp | AUTH: User logged in successfully | user_id=6
+2026-04-22 09:29:02,234 | INFO | todocliapp | REQUEST: POST http://127.0.0.1:8000/auth/login - Status: 200 - Time: 0.4160s - IP: 127.0.0.1
+2026-04-22 09:29:02,275 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db - Status: 307 - Time: 0.0010s - IP: 127.0.0.1
+2026-04-22 09:29:02,279 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db - Status: 307 - Time: 0.0010s - IP: 127.0.0.1
+2026-04-22 09:29:02,293 | INFO | todocliapp | AUTH: JWT token decoded successfully | user_id=6
+2026-04-22 09:29:02,296 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=6 | username=rushikesh
+2026-04-22 09:29:02,297 | INFO | todocliapp | DB API: Fetching tasks for user | user_id=6
+2026-04-22 09:29:02,298 | INFO | todocliapp | DB SERVICE: Fetching tasks for user | user_id=6
+2026-04-22 09:29:02,300 | INFO | todocliapp | DB STORAGE: Loaded user tasks | user_id=6 | count=0
+2026-04-22 09:29:02,300 | INFO | todocliapp | DB API: Retrieved 0 tasks for user | user_id=6
+2026-04-22 09:29:02,302 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db/ - Status: 200 - Time: 0.0120s - IP: 127.0.0.1
+2026-04-22 09:29:02,314 | INFO | todocliapp | AUTH: JWT token decoded successfully | user_id=6
+2026-04-22 09:29:02,318 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=6 | username=rushikesh
+2026-04-22 09:29:02,319 | INFO | todocliapp | DB API: Fetching tasks for user | user_id=6
+2026-04-22 09:29:02,320 | INFO | todocliapp | USER API: Fetching user stats | user_id=6
+2026-04-22 09:29:02,320 | INFO | todocliapp | DB SERVICE: Fetching tasks for user | user_id=6
+2026-04-22 09:29:02,327 | INFO | todocliapp | DB STORAGE: Loaded user tasks | user_id=6 | count=0
+2026-04-22 09:29:02,329 | INFO | todocliapp | DB API: Retrieved 0 tasks for user | user_id=6
+2026-04-22 09:29:02,330 | INFO | todocliapp | USER API: User stats retrieved | user_id=6, total=0, completed=0
+2026-04-22 09:29:02,332 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db/ - Status: 200 - Time: 0.0220s - IP: 127.0.0.1
+2026-04-22 09:29:02,335 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/auth/6/stats - Status: 200 - Time: 0.0230s - IP: 127.0.0.1
+2026-04-22 09:29:02,344 | INFO | todocliapp | USER API: Fetching user stats | user_id=6
+2026-04-22 09:29:02,349 | INFO | todocliapp | USER API: User stats retrieved | user_id=6, total=0, completed=0
+2026-04-22 09:29:02,350 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/auth/6/stats - Status: 200 - Time: 0.0090s - IP: 127.0.0.1
+2026-04-22 09:29:12,719 | INFO | todocliapp | REQUEST: OPTIONS http://127.0.0.1:8000/tasks/db - Status: 200 - Time: 0.0000s - IP: 127.0.0.1
+2026-04-22 09:29:12,726 | INFO | todocliapp | REQUEST: POST http://127.0.0.1:8000/tasks/db - Status: 307 - Time: 0.0010s - IP: 127.0.0.1
+2026-04-22 09:29:12,732 | INFO | todocliapp | REQUEST: OPTIONS http://127.0.0.1:8000/tasks/db/ - Status: 200 - Time: 0.0010s - IP: 127.0.0.1
+2026-04-22 09:29:12,743 | INFO | todocliapp | AUTH: JWT token decoded successfully | user_id=6
+2026-04-22 09:29:12,748 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=6 | username=rushikesh
+2026-04-22 09:29:12,749 | INFO | todocliapp | DB API: Creating task for user | user_id=6 | title='Buy milk'
+2026-04-22 09:29:12,750 | INFO | todocliapp | DB SERVICE: Adding task for user | user_id=6 | title='Buy milk'
+2026-04-22 09:29:12,753 | INFO | todocliapp | DB STORAGE: Task already exists | title=Buy milk | id=6
+2026-04-22 09:29:12,766 | INFO | todocliapp | DB STORAGE: UserTask created | user_id=6 | task_id=6
+2026-04-22 09:29:12,771 | INFO | todocliapp | DB API: Task created/referenced for user | user_id=6 | task_id=6
+2026-04-22 09:29:12,774 | INFO | todocliapp | REQUEST: POST http://127.0.0.1:8000/tasks/db/ - Status: 200 - Time: 0.0370s - IP: 127.0.0.1
+2026-04-22 09:29:12,784 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db - Status: 307 - Time: 0.0020s - IP: 127.0.0.1
+2026-04-22 09:29:12,793 | INFO | todocliapp | AUTH: JWT token decoded successfully | user_id=6
+2026-04-22 09:29:12,798 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=6 | username=rushikesh
+2026-04-22 09:29:12,799 | INFO | todocliapp | DB API: Fetching tasks for user | user_id=6
+2026-04-22 09:29:12,799 | INFO | todocliapp | DB SERVICE: Fetching tasks for user | user_id=6
+2026-04-22 09:29:12,803 | INFO | todocliapp | DB STORAGE: Loaded user tasks | user_id=6 | count=1
+2026-04-22 09:29:12,807 | INFO | todocliapp | DB API: Retrieved 1 tasks for user | user_id=6
+2026-04-22 09:29:12,811 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db/ - Status: 200 - Time: 0.0210s - IP: 127.0.0.1
+2026-04-22 09:29:12,828 | INFO | todocliapp | USER API: Fetching user stats | user_id=6
+2026-04-22 09:29:12,836 | INFO | todocliapp | USER API: User stats retrieved | user_id=6, total=1, completed=0
+2026-04-22 09:29:12,839 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/auth/6/stats - Status: 200 - Time: 0.0140s - IP: 127.0.0.1
+2026-04-22 09:30:14,949 | INFO | todocliapp | REQUEST: POST http://127.0.0.1:8000/tasks/db - Status: 307 - Time: 0.0020s - IP: 127.0.0.1
+2026-04-22 09:30:14,958 | INFO | todocliapp | AUTH: JWT token decoded successfully | user_id=6
+2026-04-22 09:30:14,963 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=6 | username=rushikesh
+2026-04-22 09:30:14,964 | INFO | todocliapp | DB API: Creating task for user | user_id=6 | title='Buy groceries'
+2026-04-22 09:30:14,964 | INFO | todocliapp | DB SERVICE: Adding task for user | user_id=6 | title='Buy groceries'
+2026-04-22 09:30:14,972 | INFO | todocliapp | DB STORAGE: New task created | title=Buy groceries | id=10
+2026-04-22 09:30:14,983 | INFO | todocliapp | DB STORAGE: UserTask created | user_id=6 | task_id=10
+2026-04-22 09:30:14,987 | INFO | todocliapp | DB API: Task created/referenced for user | user_id=6 | task_id=10
+2026-04-22 09:30:14,990 | INFO | todocliapp | REQUEST: POST http://127.0.0.1:8000/tasks/db/ - Status: 200 - Time: 0.0352s - IP: 127.0.0.1
+2026-04-22 09:30:15,002 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db - Status: 307 - Time: 0.0010s - IP: 127.0.0.1
+2026-04-22 09:30:15,017 | INFO | todocliapp | AUTH: JWT token decoded successfully | user_id=6
+2026-04-22 09:30:15,020 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=6 | username=rushikesh
+2026-04-22 09:30:15,020 | INFO | todocliapp | DB API: Fetching tasks for user | user_id=6
+2026-04-22 09:30:15,021 | INFO | todocliapp | DB SERVICE: Fetching tasks for user | user_id=6
+2026-04-22 09:30:15,023 | INFO | todocliapp | DB STORAGE: Loaded user tasks | user_id=6 | count=2
+2026-04-22 09:30:15,027 | INFO | todocliapp | DB API: Retrieved 2 tasks for user | user_id=6
+2026-04-22 09:30:15,029 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db/ - Status: 200 - Time: 0.0150s - IP: 127.0.0.1
+2026-04-22 09:30:15,038 | INFO | todocliapp | USER API: Fetching user stats | user_id=6
+2026-04-22 09:30:15,044 | INFO | todocliapp | USER API: User stats retrieved | user_id=6, total=2, completed=0
+2026-04-22 09:30:15,045 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/auth/6/stats - Status: 200 - Time: 0.0090s - IP: 127.0.0.1
+2026-04-22 09:30:49,796 | INFO | todocliapp | AUTH: JWT token decoded successfully | user_id=6
+2026-04-22 09:30:49,800 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=6 | username=rushikesh
+2026-04-22 09:30:49,803 | INFO | todocliapp | DB API: Completing task for user | user_id=6 | task_id=6
+2026-04-22 09:30:49,803 | INFO | todocliapp | DB SERVICE: Completing task | user_id=6 | task_id=6
+2026-04-22 09:30:49,818 | INFO | todocliapp | DB STORAGE: UserTask completed | user_id=6 | task_id=6
+2026-04-22 09:30:49,825 | INFO | todocliapp | DB API: Task marked as completed | user_id=6 | task_id=6
+2026-04-22 09:30:49,828 | INFO | todocliapp | REQUEST: PATCH http://127.0.0.1:8000/tasks/db/6 - Status: 200 - Time: 0.0350s - IP: 127.0.0.1
+2026-04-22 09:30:49,838 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db - Status: 307 - Time: 0.0000s - IP: 127.0.0.1
+2026-04-22 09:30:49,848 | INFO | todocliapp | AUTH: JWT token decoded successfully | user_id=6
+2026-04-22 09:30:49,852 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=6 | username=rushikesh
+2026-04-22 09:30:49,853 | INFO | todocliapp | DB API: Fetching tasks for user | user_id=6
+2026-04-22 09:30:49,853 | INFO | todocliapp | DB SERVICE: Fetching tasks for user | user_id=6
+2026-04-22 09:30:49,856 | INFO | todocliapp | DB STORAGE: Loaded user tasks | user_id=6 | count=2
+2026-04-22 09:30:49,860 | INFO | todocliapp | DB API: Retrieved 2 tasks for user | user_id=6
+2026-04-22 09:30:49,862 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db/ - Status: 200 - Time: 0.0180s - IP: 127.0.0.1
+2026-04-22 09:30:49,873 | INFO | todocliapp | USER API: Fetching user stats | user_id=6
+2026-04-22 09:30:49,880 | INFO | todocliapp | USER API: User stats retrieved | user_id=6, total=2, completed=1
+2026-04-22 09:30:49,882 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/auth/6/stats - Status: 200 - Time: 0.0120s - IP: 127.0.0.1
+2026-04-22 09:30:50,878 | INFO | todocliapp | REQUEST: OPTIONS http://127.0.0.1:8000/tasks/db/10 - Status: 200 - Time: 0.0000s - IP: 127.0.0.1
+2026-04-22 09:30:50,885 | INFO | todocliapp | AUTH: JWT token decoded successfully | user_id=6
+2026-04-22 09:30:50,888 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=6 | username=rushikesh
+2026-04-22 09:30:50,889 | INFO | todocliapp | DB API: Completing task for user | user_id=6 | task_id=10
+2026-04-22 09:30:50,889 | INFO | todocliapp | DB SERVICE: Completing task | user_id=6 | task_id=10
+2026-04-22 09:30:50,896 | INFO | todocliapp | DB STORAGE: UserTask completed | user_id=6 | task_id=10
+2026-04-22 09:30:50,900 | INFO | todocliapp | DB API: Task marked as completed | user_id=6 | task_id=10
+2026-04-22 09:30:50,902 | INFO | todocliapp | REQUEST: PATCH http://127.0.0.1:8000/tasks/db/10 - Status: 200 - Time: 0.0200s - IP: 127.0.0.1
+2026-04-22 09:30:50,909 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db - Status: 307 - Time: 0.0000s - IP: 127.0.0.1
+2026-04-22 09:30:50,916 | INFO | todocliapp | AUTH: JWT token decoded successfully | user_id=6
+2026-04-22 09:30:50,919 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=6 | username=rushikesh
+2026-04-22 09:30:50,920 | INFO | todocliapp | DB API: Fetching tasks for user | user_id=6
+2026-04-22 09:30:50,920 | INFO | todocliapp | DB SERVICE: Fetching tasks for user | user_id=6
+2026-04-22 09:30:50,923 | INFO | todocliapp | DB STORAGE: Loaded user tasks | user_id=6 | count=2
+2026-04-22 09:30:50,928 | INFO | todocliapp | DB API: Retrieved 2 tasks for user | user_id=6
+2026-04-22 09:30:50,930 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db/ - Status: 200 - Time: 0.0160s - IP: 127.0.0.1
+2026-04-22 09:30:50,939 | INFO | todocliapp | USER API: Fetching user stats | user_id=6
+2026-04-22 09:30:50,946 | INFO | todocliapp | USER API: User stats retrieved | user_id=6, total=2, completed=2
+2026-04-22 09:30:50,948 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/auth/6/stats - Status: 200 - Time: 0.0110s - IP: 127.0.0.1
+2026-04-22 09:32:01,773 | INFO | todocliapp | AUTH: Login attempt | username=akshay
+2026-04-22 09:32:02,159 | INFO | todocliapp | AUTH: JWT token created for user_id=5
+2026-04-22 09:32:02,160 | INFO | todocliapp | AUTH: User logged in successfully | user_id=5
+2026-04-22 09:32:02,162 | INFO | todocliapp | REQUEST: POST http://127.0.0.1:8000/auth/login - Status: 200 - Time: 0.3921s - IP: 127.0.0.1
+2026-04-22 09:32:02,186 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db - Status: 307 - Time: 0.0030s - IP: 127.0.0.1
+2026-04-22 09:32:02,197 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db - Status: 307 - Time: 0.0010s - IP: 127.0.0.1
+2026-04-22 09:32:02,206 | INFO | todocliapp | AUTH: JWT token decoded successfully | user_id=5
+2026-04-22 09:32:02,210 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-22 09:32:02,211 | INFO | todocliapp | DB API: Fetching tasks for user | user_id=5
+2026-04-22 09:32:02,211 | INFO | todocliapp | DB SERVICE: Fetching tasks for user | user_id=5
+2026-04-22 09:32:02,214 | INFO | todocliapp | DB STORAGE: Loaded user tasks | user_id=5 | count=4
+2026-04-22 09:32:02,223 | INFO | todocliapp | DB API: Retrieved 4 tasks for user | user_id=5
+2026-04-22 09:32:02,224 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db/ - Status: 200 - Time: 0.0220s - IP: 127.0.0.1
+2026-04-22 09:32:02,233 | INFO | todocliapp | AUTH: JWT token decoded successfully | user_id=5
+2026-04-22 09:32:02,236 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-22 09:32:02,237 | INFO | todocliapp | DB API: Fetching tasks for user | user_id=5
+2026-04-22 09:32:02,238 | INFO | todocliapp | USER API: Fetching user stats | user_id=5
+2026-04-22 09:32:02,238 | INFO | todocliapp | DB SERVICE: Fetching tasks for user | user_id=5
+2026-04-22 09:32:02,242 | INFO | todocliapp | DB STORAGE: Loaded user tasks | user_id=5 | count=4
+2026-04-22 09:32:02,245 | INFO | todocliapp | USER API: User stats retrieved | user_id=5, total=4, completed=4
+2026-04-22 09:32:02,249 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/auth/5/stats - Status: 200 - Time: 0.0180s - IP: 127.0.0.1
+2026-04-22 09:32:02,251 | INFO | todocliapp | DB API: Retrieved 4 tasks for user | user_id=5
+2026-04-22 09:32:02,255 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db/ - Status: 200 - Time: 0.0260s - IP: 127.0.0.1
+2026-04-22 09:32:02,265 | INFO | todocliapp | USER API: Fetching user stats | user_id=5
+2026-04-22 09:32:02,270 | INFO | todocliapp | USER API: User stats retrieved | user_id=5, total=4, completed=4
+2026-04-22 09:32:02,272 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/auth/5/stats - Status: 200 - Time: 0.0090s - IP: 127.0.0.1
+2026-04-22 09:35:17,889 | INFO | todocliapp | AUTH: Login attempt | username=akshay
+2026-04-22 09:35:18,258 | INFO | todocliapp | AUTH: JWT token created for user_id=5
+2026-04-22 09:35:18,258 | INFO | todocliapp | AUTH: User logged in successfully | user_id=5
+2026-04-22 09:35:18,260 | INFO | todocliapp | REQUEST: POST http://127.0.0.1:8000/auth/login - Status: 200 - Time: 0.3822s - IP: 127.0.0.1
+2026-04-22 09:35:18,294 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db - Status: 307 - Time: 0.0020s - IP: 127.0.0.1
+2026-04-22 09:35:18,302 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db - Status: 307 - Time: 0.0030s - IP: 127.0.0.1
+2026-04-22 09:35:18,311 | INFO | todocliapp | AUTH: JWT token decoded successfully | user_id=5
+2026-04-22 09:35:18,314 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-22 09:35:18,315 | INFO | todocliapp | DB API: Fetching tasks for user | user_id=5
+2026-04-22 09:35:18,315 | INFO | todocliapp | DB SERVICE: Fetching tasks for user | user_id=5
+2026-04-22 09:35:18,317 | INFO | todocliapp | DB STORAGE: Loaded user tasks | user_id=5 | count=4
+2026-04-22 09:35:18,324 | INFO | todocliapp | DB API: Retrieved 4 tasks for user | user_id=5
+2026-04-22 09:35:18,326 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db/ - Status: 200 - Time: 0.0220s - IP: 127.0.0.1
+2026-04-22 09:35:18,337 | INFO | todocliapp | AUTH: JWT token decoded successfully | user_id=5
+2026-04-22 09:35:18,341 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-22 09:35:18,342 | INFO | todocliapp | DB API: Fetching tasks for user | user_id=5
+2026-04-22 09:35:18,343 | INFO | todocliapp | DB SERVICE: Fetching tasks for user | user_id=5
+2026-04-22 09:35:18,345 | INFO | todocliapp | USER API: Fetching user stats | user_id=5
+2026-04-22 09:35:18,347 | INFO | todocliapp | DB STORAGE: Loaded user tasks | user_id=5 | count=4
+2026-04-22 09:35:18,357 | INFO | todocliapp | USER API: User stats retrieved | user_id=5, total=4, completed=4
+2026-04-22 09:35:18,360 | INFO | todocliapp | DB API: Retrieved 4 tasks for user | user_id=5
+2026-04-22 09:35:18,361 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/auth/5/stats - Status: 200 - Time: 0.0260s - IP: 127.0.0.1
+2026-04-22 09:35:18,368 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db/ - Status: 200 - Time: 0.0360s - IP: 127.0.0.1
+2026-04-22 09:35:18,380 | INFO | todocliapp | USER API: Fetching user stats | user_id=5
+2026-04-22 09:35:18,386 | INFO | todocliapp | USER API: User stats retrieved | user_id=5, total=4, completed=4
+2026-04-22 09:35:18,388 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/auth/5/stats - Status: 200 - Time: 0.0110s - IP: 127.0.0.1
+2026-04-22 09:37:55,461 | INFO | todocliapp | AUTH: Token verification attempt
+2026-04-22 09:37:55,462 | INFO | todocliapp | AUTH: JWT token decoded successfully | user_id=5
+2026-04-22 09:37:55,467 | INFO | todocliapp | AUTH: Token verified | user_id=5
+2026-04-22 09:37:55,472 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/auth/verify?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1IiwidXNlcm5hbWUiOiJha3NoYXkiLCJleHAiOjE3NzY4MzE0Mjl9.Zt5sUQRu9v27Eyuu5Tm7rsGnldFtr2qvqJIk-6BSTJQ - Status: 200 - Time: 0.0170s - IP: 127.0.0.1
+2026-04-22 09:39:06,231 | INFO | todocliapp | USER API: Fetching user | id=5
+2026-04-22 09:39:06,237 | INFO | todocliapp | USER API: User retrieved | id=5
+2026-04-22 09:39:06,239 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/auth/5 - Status: 200 - Time: 0.0110s - IP: 127.0.0.1
+2026-04-22 09:39:24,979 | INFO | todocliapp | USER API: Fetching user | id=5
+2026-04-22 09:39:24,982 | INFO | todocliapp | USER API: User retrieved | id=5
+2026-04-22 09:39:24,984 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/auth/5 - Status: 200 - Time: 0.0072s - IP: 127.0.0.1
+2026-04-22 09:48:48,826 | INFO | todocliapp | REQUEST: OPTIONS http://127.0.0.1:8000/auth/login - Status: 200 - Time: 0.0000s - IP: 127.0.0.1
+2026-04-22 09:48:48,836 | INFO | todocliapp | AUTH: Login attempt | username=akshay
+2026-04-22 09:48:49,249 | INFO | todocliapp | AUTH: JWT token created for user_id=5
+2026-04-22 09:48:49,250 | INFO | todocliapp | AUTH: User logged in successfully | user_id=5
+2026-04-22 09:48:49,252 | INFO | todocliapp | REQUEST: POST http://127.0.0.1:8000/auth/login - Status: 200 - Time: 0.4213s - IP: 127.0.0.1
+2026-04-22 09:48:49,288 | INFO | todocliapp | REQUEST: OPTIONS http://127.0.0.1:8000/tasks/db - Status: 200 - Time: 0.0010s - IP: 127.0.0.1
+2026-04-22 09:48:49,309 | INFO | todocliapp | REQUEST: OPTIONS http://127.0.0.1:8000/tasks/db - Status: 200 - Time: 0.0020s - IP: 127.0.0.1
+2026-04-22 09:48:49,314 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db - Status: 307 - Time: 0.0020s - IP: 127.0.0.1
+2026-04-22 09:48:49,321 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db - Status: 307 - Time: 0.0030s - IP: 127.0.0.1
+2026-04-22 09:48:49,322 | INFO | todocliapp | REQUEST: OPTIONS http://127.0.0.1:8000/tasks/db/ - Status: 200 - Time: 0.0020s - IP: 127.0.0.1
+2026-04-22 09:48:49,331 | INFO | todocliapp | AUTH: JWT token decoded successfully | user_id=5
+2026-04-22 09:48:49,334 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-22 09:48:49,335 | INFO | todocliapp | DB API: Fetching tasks for user | user_id=5
+2026-04-22 09:48:49,336 | INFO | todocliapp | DB SERVICE: Fetching tasks for user | user_id=5
+2026-04-22 09:48:49,339 | INFO | todocliapp | DB STORAGE: Loaded user tasks | user_id=5 | count=4
+2026-04-22 09:48:49,349 | INFO | todocliapp | DB API: Retrieved 4 tasks for user | user_id=5
+2026-04-22 09:48:49,352 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db/ - Status: 200 - Time: 0.0250s - IP: 127.0.0.1
+2026-04-22 09:48:49,361 | INFO | todocliapp | REQUEST: OPTIONS http://127.0.0.1:8000/auth/5/stats - Status: 200 - Time: 0.0000s - IP: 127.0.0.1
+2026-04-22 09:48:49,362 | INFO | todocliapp | AUTH: JWT token decoded successfully | user_id=5
+2026-04-22 09:48:49,365 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-22 09:48:49,367 | INFO | todocliapp | DB API: Fetching tasks for user | user_id=5
+2026-04-22 09:48:49,369 | INFO | todocliapp | DB SERVICE: Fetching tasks for user | user_id=5
+2026-04-22 09:48:49,373 | INFO | todocliapp | DB STORAGE: Loaded user tasks | user_id=5 | count=4
+2026-04-22 09:48:49,381 | INFO | todocliapp | USER API: Fetching user stats | user_id=5
+2026-04-22 09:48:49,385 | INFO | todocliapp | DB API: Retrieved 4 tasks for user | user_id=5
+2026-04-22 09:48:49,392 | INFO | todocliapp | USER API: User stats retrieved | user_id=5, total=4, completed=4
+2026-04-22 09:48:49,392 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db/ - Status: 200 - Time: 0.0350s - IP: 127.0.0.1
+2026-04-22 09:48:49,397 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/auth/5/stats - Status: 200 - Time: 0.0250s - IP: 127.0.0.1
+2026-04-22 09:48:49,407 | INFO | todocliapp | USER API: Fetching user stats | user_id=5
+2026-04-22 09:48:49,415 | INFO | todocliapp | USER API: User stats retrieved | user_id=5, total=4, completed=4
+2026-04-22 09:48:49,417 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/auth/5/stats - Status: 200 - Time: 0.0130s - IP: 127.0.0.1
+2026-04-22 09:57:02,470 | INFO | todocliapp | REQUEST: OPTIONS http://127.0.0.1:8000/tasks/db/6 - Status: 200 - Time: 0.0000s - IP: 127.0.0.1
+2026-04-22 09:57:02,478 | INFO | todocliapp | AUTH: JWT token decoded successfully | user_id=5
+2026-04-22 09:57:02,482 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-22 09:57:02,483 | INFO | todocliapp | DB API: Completing task for user | user_id=5 | task_id=6
+2026-04-22 09:57:02,484 | INFO | todocliapp | DB SERVICE: Completing task | user_id=5 | task_id=6
+2026-04-22 09:57:02,492 | INFO | todocliapp | DB STORAGE: UserTask completed | user_id=5 | task_id=6
+2026-04-22 09:57:02,497 | INFO | todocliapp | DB API: Task marked as completed | user_id=5 | task_id=6
+2026-04-22 09:57:02,499 | INFO | todocliapp | REQUEST: PATCH http://127.0.0.1:8000/tasks/db/6 - Status: 200 - Time: 0.0240s - IP: 127.0.0.1
+2026-04-22 09:57:02,507 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db - Status: 307 - Time: 0.0010s - IP: 127.0.0.1
+2026-04-22 09:57:02,516 | INFO | todocliapp | AUTH: JWT token decoded successfully | user_id=5
+2026-04-22 09:57:02,519 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-22 09:57:02,520 | INFO | todocliapp | DB API: Fetching tasks for user | user_id=5
+2026-04-22 09:57:02,520 | INFO | todocliapp | DB SERVICE: Fetching tasks for user | user_id=5
+2026-04-22 09:57:02,523 | INFO | todocliapp | DB STORAGE: Loaded user tasks | user_id=5 | count=4
+2026-04-22 09:57:02,532 | INFO | todocliapp | DB API: Retrieved 4 tasks for user | user_id=5
+2026-04-22 09:57:02,534 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db/ - Status: 200 - Time: 0.0210s - IP: 127.0.0.1
+2026-04-22 09:57:02,545 | INFO | todocliapp | USER API: Fetching user stats | user_id=5
+2026-04-22 09:57:02,551 | INFO | todocliapp | USER API: User stats retrieved | user_id=5, total=4, completed=4
+2026-04-22 09:57:02,553 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/auth/5/stats - Status: 200 - Time: 0.0120s - IP: 127.0.0.1
+2026-04-22 09:57:03,614 | INFO | todocliapp | AUTH: JWT token decoded successfully | user_id=5
+2026-04-22 09:57:03,618 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-22 09:57:03,620 | INFO | todocliapp | DB API: Completing task for user | user_id=5 | task_id=6
+2026-04-22 09:57:03,620 | INFO | todocliapp | DB SERVICE: Completing task | user_id=5 | task_id=6
+2026-04-22 09:57:03,628 | INFO | todocliapp | DB STORAGE: UserTask completed | user_id=5 | task_id=6
+2026-04-22 09:57:03,635 | INFO | todocliapp | DB API: Task marked as completed | user_id=5 | task_id=6
+2026-04-22 09:57:03,637 | INFO | todocliapp | REQUEST: PATCH http://127.0.0.1:8000/tasks/db/6 - Status: 200 - Time: 0.0262s - IP: 127.0.0.1
+2026-04-22 09:57:03,647 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db - Status: 307 - Time: 0.0010s - IP: 127.0.0.1
+2026-04-22 09:57:03,658 | INFO | todocliapp | AUTH: JWT token decoded successfully | user_id=5
+2026-04-22 09:57:03,661 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-22 09:57:03,662 | INFO | todocliapp | DB API: Fetching tasks for user | user_id=5
+2026-04-22 09:57:03,663 | INFO | todocliapp | DB SERVICE: Fetching tasks for user | user_id=5
+2026-04-22 09:57:03,665 | INFO | todocliapp | DB STORAGE: Loaded user tasks | user_id=5 | count=4
+2026-04-22 09:57:03,675 | INFO | todocliapp | DB API: Retrieved 4 tasks for user | user_id=5
+2026-04-22 09:57:03,677 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db/ - Status: 200 - Time: 0.0220s - IP: 127.0.0.1
+2026-04-22 09:57:03,689 | INFO | todocliapp | USER API: Fetching user stats | user_id=5
+2026-04-22 09:57:03,697 | INFO | todocliapp | USER API: User stats retrieved | user_id=5, total=4, completed=4
+2026-04-22 09:57:03,699 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/auth/5/stats - Status: 200 - Time: 0.0140s - IP: 127.0.0.1
+2026-04-22 09:57:03,790 | INFO | todocliapp | AUTH: JWT token decoded successfully | user_id=5
+2026-04-22 09:57:03,793 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-22 09:57:03,794 | INFO | todocliapp | DB API: Completing task for user | user_id=5 | task_id=6
+2026-04-22 09:57:03,795 | INFO | todocliapp | DB SERVICE: Completing task | user_id=5 | task_id=6
+2026-04-22 09:57:03,801 | INFO | todocliapp | DB STORAGE: UserTask completed | user_id=5 | task_id=6
+2026-04-22 09:57:03,806 | INFO | todocliapp | DB API: Task marked as completed | user_id=5 | task_id=6
+2026-04-22 09:57:03,808 | INFO | todocliapp | REQUEST: PATCH http://127.0.0.1:8000/tasks/db/6 - Status: 200 - Time: 0.0210s - IP: 127.0.0.1
+2026-04-22 09:57:03,816 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db - Status: 307 - Time: 0.0010s - IP: 127.0.0.1
+2026-04-22 09:57:03,825 | INFO | todocliapp | AUTH: JWT token decoded successfully | user_id=5
+2026-04-22 09:57:03,828 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-22 09:57:03,830 | INFO | todocliapp | DB API: Fetching tasks for user | user_id=5
+2026-04-22 09:57:03,830 | INFO | todocliapp | DB SERVICE: Fetching tasks for user | user_id=5
+2026-04-22 09:57:03,832 | INFO | todocliapp | DB STORAGE: Loaded user tasks | user_id=5 | count=4
+2026-04-22 09:57:03,839 | INFO | todocliapp | DB API: Retrieved 4 tasks for user | user_id=5
+2026-04-22 09:57:03,841 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db/ - Status: 200 - Time: 0.0190s - IP: 127.0.0.1
+2026-04-22 09:57:03,851 | INFO | todocliapp | USER API: Fetching user stats | user_id=5
+2026-04-22 09:57:03,857 | INFO | todocliapp | USER API: User stats retrieved | user_id=5, total=4, completed=4
+2026-04-22 09:57:03,859 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/auth/5/stats - Status: 200 - Time: 0.0110s - IP: 127.0.0.1
+2026-04-22 09:57:04,013 | INFO | todocliapp | AUTH: JWT token decoded successfully | user_id=5
+2026-04-22 09:57:04,015 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-22 09:57:04,016 | INFO | todocliapp | DB API: Completing task for user | user_id=5 | task_id=6
+2026-04-22 09:57:04,017 | INFO | todocliapp | DB SERVICE: Completing task | user_id=5 | task_id=6
+2026-04-22 09:57:04,023 | INFO | todocliapp | DB STORAGE: UserTask completed | user_id=5 | task_id=6
+2026-04-22 09:57:04,049 | INFO | todocliapp | DB API: Task marked as completed | user_id=5 | task_id=6
+2026-04-22 09:57:04,051 | INFO | todocliapp | REQUEST: PATCH http://127.0.0.1:8000/tasks/db/6 - Status: 200 - Time: 0.0410s - IP: 127.0.0.1
+2026-04-22 09:57:04,063 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db - Status: 307 - Time: 0.0010s - IP: 127.0.0.1
+2026-04-22 09:57:04,070 | INFO | todocliapp | AUTH: JWT token decoded successfully | user_id=5
+2026-04-22 09:57:04,072 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-22 09:57:04,073 | INFO | todocliapp | DB API: Fetching tasks for user | user_id=5
+2026-04-22 09:57:04,074 | INFO | todocliapp | DB SERVICE: Fetching tasks for user | user_id=5
+2026-04-22 09:57:04,076 | INFO | todocliapp | DB STORAGE: Loaded user tasks | user_id=5 | count=4
+2026-04-22 09:57:04,083 | INFO | todocliapp | DB API: Retrieved 4 tasks for user | user_id=5
+2026-04-22 09:57:04,084 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db/ - Status: 200 - Time: 0.0170s - IP: 127.0.0.1
+2026-04-22 09:57:04,093 | INFO | todocliapp | USER API: Fetching user stats | user_id=5
+2026-04-22 09:57:04,098 | INFO | todocliapp | USER API: User stats retrieved | user_id=5, total=4, completed=4
+2026-04-22 09:57:04,099 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/auth/5/stats - Status: 200 - Time: 0.0090s - IP: 127.0.0.1
+2026-04-22 09:57:04,960 | INFO | todocliapp | REQUEST: OPTIONS http://127.0.0.1:8000/tasks/db/7 - Status: 200 - Time: 0.0000s - IP: 127.0.0.1
+2026-04-22 09:57:04,968 | INFO | todocliapp | AUTH: JWT token decoded successfully | user_id=5
+2026-04-22 09:57:04,972 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-22 09:57:04,974 | INFO | todocliapp | DB API: Completing task for user | user_id=5 | task_id=7
+2026-04-22 09:57:04,974 | INFO | todocliapp | DB SERVICE: Completing task | user_id=5 | task_id=7
+2026-04-22 09:57:04,982 | INFO | todocliapp | DB STORAGE: UserTask completed | user_id=5 | task_id=7
+2026-04-22 09:57:04,988 | INFO | todocliapp | DB API: Task marked as completed | user_id=5 | task_id=7
+2026-04-22 09:57:04,990 | INFO | todocliapp | REQUEST: PATCH http://127.0.0.1:8000/tasks/db/7 - Status: 200 - Time: 0.0260s - IP: 127.0.0.1
+2026-04-22 09:57:05,000 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db - Status: 307 - Time: 0.0020s - IP: 127.0.0.1
+2026-04-22 09:57:05,010 | INFO | todocliapp | AUTH: JWT token decoded successfully | user_id=5
+2026-04-22 09:57:05,013 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-22 09:57:05,014 | INFO | todocliapp | DB API: Fetching tasks for user | user_id=5
+2026-04-22 09:57:05,015 | INFO | todocliapp | DB SERVICE: Fetching tasks for user | user_id=5
+2026-04-22 09:57:05,018 | INFO | todocliapp | DB STORAGE: Loaded user tasks | user_id=5 | count=4
+2026-04-22 09:57:05,027 | INFO | todocliapp | DB API: Retrieved 4 tasks for user | user_id=5
+2026-04-22 09:57:05,030 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db/ - Status: 200 - Time: 0.0233s - IP: 127.0.0.1
+2026-04-22 09:57:05,042 | INFO | todocliapp | USER API: Fetching user stats | user_id=5
+2026-04-22 09:57:05,049 | INFO | todocliapp | USER API: User stats retrieved | user_id=5, total=4, completed=4
+2026-04-22 09:57:05,052 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/auth/5/stats - Status: 200 - Time: 0.0140s - IP: 127.0.0.1
+2026-04-22 09:57:06,867 | INFO | todocliapp | REQUEST: OPTIONS http://127.0.0.1:8000/tasks/db/9 - Status: 200 - Time: 0.0010s - IP: 127.0.0.1
+2026-04-22 09:57:06,876 | INFO | todocliapp | AUTH: JWT token decoded successfully | user_id=5
+2026-04-22 09:57:06,880 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-22 09:57:06,882 | INFO | todocliapp | DB API: Completing task for user | user_id=5 | task_id=9
+2026-04-22 09:57:06,882 | INFO | todocliapp | DB SERVICE: Completing task | user_id=5 | task_id=9
+2026-04-22 09:57:06,891 | INFO | todocliapp | DB STORAGE: UserTask completed | user_id=5 | task_id=9
+2026-04-22 09:57:06,897 | INFO | todocliapp | DB API: Task marked as completed | user_id=5 | task_id=9
+2026-04-22 09:57:06,900 | INFO | todocliapp | REQUEST: PATCH http://127.0.0.1:8000/tasks/db/9 - Status: 200 - Time: 0.0270s - IP: 127.0.0.1
+2026-04-22 09:57:06,910 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db - Status: 307 - Time: 0.0020s - IP: 127.0.0.1
+2026-04-22 09:57:06,920 | INFO | todocliapp | AUTH: JWT token decoded successfully | user_id=5
+2026-04-22 09:57:06,924 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-22 09:57:06,925 | INFO | todocliapp | DB API: Fetching tasks for user | user_id=5
+2026-04-22 09:57:06,925 | INFO | todocliapp | DB SERVICE: Fetching tasks for user | user_id=5
+2026-04-22 09:57:06,928 | INFO | todocliapp | DB STORAGE: Loaded user tasks | user_id=5 | count=4
+2026-04-22 09:57:06,939 | INFO | todocliapp | DB API: Retrieved 4 tasks for user | user_id=5
+2026-04-22 09:57:06,942 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db/ - Status: 200 - Time: 0.0250s - IP: 127.0.0.1
+2026-04-22 09:57:06,954 | INFO | todocliapp | USER API: Fetching user stats | user_id=5
+2026-04-22 09:57:06,962 | INFO | todocliapp | USER API: User stats retrieved | user_id=5, total=4, completed=4
+2026-04-22 09:57:06,965 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/auth/5/stats - Status: 200 - Time: 0.0150s - IP: 127.0.0.1
+2026-04-22 10:00:07,227 | INFO | todocliapp | REQUEST: OPTIONS http://127.0.0.1:8000/tasks/db - Status: 200 - Time: 0.0000s - IP: 127.0.0.1
+2026-04-22 10:00:07,232 | INFO | todocliapp | REQUEST: OPTIONS http://127.0.0.1:8000/tasks/db - Status: 200 - Time: 0.0020s - IP: 127.0.0.1
+2026-04-22 10:00:07,236 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db - Status: 307 - Time: 0.0010s - IP: 127.0.0.1
+2026-04-22 10:00:07,237 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db - Status: 307 - Time: 0.0000s - IP: 127.0.0.1
+2026-04-22 10:00:07,241 | INFO | todocliapp | REQUEST: OPTIONS http://127.0.0.1:8000/tasks/db/ - Status: 200 - Time: 0.0000s - IP: 127.0.0.1
+2026-04-22 10:00:07,245 | INFO | todocliapp | REQUEST: OPTIONS http://127.0.0.1:8000/tasks/db/ - Status: 200 - Time: 0.0000s - IP: 127.0.0.1
+2026-04-22 10:00:07,249 | INFO | todocliapp | AUTH: JWT token decoded successfully | user_id=5
+2026-04-22 10:00:07,253 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-22 10:00:07,253 | INFO | todocliapp | DB API: Fetching tasks for user | user_id=5
+2026-04-22 10:00:07,253 | INFO | todocliapp | DB SERVICE: Fetching tasks for user | user_id=5
+2026-04-22 10:00:07,257 | INFO | todocliapp | DB STORAGE: Loaded user tasks | user_id=5 | count=4
+2026-04-22 10:00:07,265 | INFO | todocliapp | DB API: Retrieved 4 tasks for user | user_id=5
+2026-04-22 10:00:07,265 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db/ - Status: 200 - Time: 0.0160s - IP: 127.0.0.1
+2026-04-22 10:00:07,273 | INFO | todocliapp | AUTH: JWT token decoded successfully | user_id=5
+2026-04-22 10:00:07,277 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-22 10:00:07,277 | INFO | todocliapp | REQUEST: OPTIONS http://127.0.0.1:8000/auth/5/stats - Status: 200 - Time: 0.0040s - IP: 127.0.0.1
+2026-04-22 10:00:07,277 | INFO | todocliapp | DB API: Fetching tasks for user | user_id=5
+2026-04-22 10:00:07,277 | INFO | todocliapp | DB SERVICE: Fetching tasks for user | user_id=5
+2026-04-22 10:00:07,280 | INFO | todocliapp | DB STORAGE: Loaded user tasks | user_id=5 | count=4
+2026-04-22 10:00:07,292 | INFO | todocliapp | DB API: Retrieved 4 tasks for user | user_id=5
+2026-04-22 10:00:07,293 | INFO | todocliapp | USER API: Fetching user stats | user_id=5
+2026-04-22 10:00:07,296 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db/ - Status: 200 - Time: 0.0267s - IP: 127.0.0.1
+2026-04-22 10:00:07,300 | INFO | todocliapp | USER API: User stats retrieved | user_id=5, total=4, completed=4
+2026-04-22 10:00:07,303 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/auth/5/stats - Status: 200 - Time: 0.0186s - IP: 127.0.0.1
+2026-04-22 10:00:07,311 | INFO | todocliapp | USER API: Fetching user stats | user_id=5
+2026-04-22 10:00:07,316 | INFO | todocliapp | USER API: User stats retrieved | user_id=5, total=4, completed=4
+2026-04-22 10:00:07,318 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/auth/5/stats - Status: 200 - Time: 0.0100s - IP: 127.0.0.1
+2026-04-22 10:00:07,431 | INFO | todocliapp | APP: FastAPI application shutting down
+2026-04-22 10:00:09,961 | INFO | todocliapp | APP: FastAPI application starting up
+2026-04-22 10:00:12,269 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db - Status: 307 - Time: 0.0010s - IP: 127.0.0.1
+2026-04-22 10:00:12,273 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db - Status: 307 - Time: 0.0010s - IP: 127.0.0.1
+2026-04-22 10:00:12,285 | INFO | todocliapp | AUTH: JWT token decoded successfully | user_id=5
+2026-04-22 10:00:12,306 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-22 10:00:12,307 | INFO | todocliapp | DB API: Fetching tasks for user | user_id=5
+2026-04-22 10:00:12,307 | INFO | todocliapp | DB SERVICE: Fetching tasks for user | user_id=5
+2026-04-22 10:00:12,316 | INFO | todocliapp | DB STORAGE: Loaded user tasks | user_id=5 | count=4
+2026-04-22 10:00:12,331 | INFO | todocliapp | DB API: Retrieved 4 tasks for user | user_id=5
+2026-04-22 10:00:12,335 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db/ - Status: 200 - Time: 0.0530s - IP: 127.0.0.1
+2026-04-22 10:00:12,346 | INFO | todocliapp | AUTH: JWT token decoded successfully | user_id=5
+2026-04-22 10:00:12,349 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-22 10:00:12,352 | INFO | todocliapp | DB API: Fetching tasks for user | user_id=5
+2026-04-22 10:00:12,352 | INFO | todocliapp | DB SERVICE: Fetching tasks for user | user_id=5
+2026-04-22 10:00:12,359 | INFO | todocliapp | DB STORAGE: Loaded user tasks | user_id=5 | count=4
+2026-04-22 10:00:12,361 | INFO | todocliapp | USER API: Fetching user stats | user_id=5
+2026-04-22 10:00:12,369 | INFO | todocliapp | DB API: Retrieved 4 tasks for user | user_id=5
+2026-04-22 10:00:12,372 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db/ - Status: 200 - Time: 0.0290s - IP: 127.0.0.1
+2026-04-22 10:00:12,455 | INFO | todocliapp | USER API: User stats retrieved | user_id=5, total=4, completed=4
+2026-04-22 10:00:12,456 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/auth/5/stats - Status: 200 - Time: 0.1056s - IP: 127.0.0.1
+2026-04-22 10:00:12,464 | INFO | todocliapp | USER API: Fetching user stats | user_id=5
+2026-04-22 10:00:12,473 | INFO | todocliapp | USER API: User stats retrieved | user_id=5, total=4, completed=4
+2026-04-22 10:00:12,476 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/auth/5/stats - Status: 200 - Time: 0.0150s - IP: 127.0.0.1
+2026-04-22 10:00:24,283 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db - Status: 307 - Time: 0.0010s - IP: 127.0.0.1
+2026-04-22 10:00:24,290 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db - Status: 307 - Time: 0.0010s - IP: 127.0.0.1
+2026-04-22 10:00:24,298 | INFO | todocliapp | AUTH: JWT token decoded successfully | user_id=5
+2026-04-22 10:00:24,303 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-22 10:00:24,304 | INFO | todocliapp | DB API: Fetching tasks for user | user_id=5
+2026-04-22 10:00:24,304 | INFO | todocliapp | DB SERVICE: Fetching tasks for user | user_id=5
+2026-04-22 10:00:24,305 | INFO | todocliapp | DB STORAGE: Loaded user tasks | user_id=5 | count=4
+2026-04-22 10:00:24,314 | INFO | todocliapp | DB API: Retrieved 4 tasks for user | user_id=5
+2026-04-22 10:00:24,316 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db/ - Status: 200 - Time: 0.0210s - IP: 127.0.0.1
+2026-04-22 10:00:24,325 | INFO | todocliapp | AUTH: JWT token decoded successfully | user_id=5
+2026-04-22 10:00:24,327 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-22 10:00:24,329 | INFO | todocliapp | USER API: Fetching user stats | user_id=5
+2026-04-22 10:00:24,329 | INFO | todocliapp | DB API: Fetching tasks for user | user_id=5
+2026-04-22 10:00:24,330 | INFO | todocliapp | DB SERVICE: Fetching tasks for user | user_id=5
+2026-04-22 10:00:24,334 | INFO | todocliapp | DB STORAGE: Loaded user tasks | user_id=5 | count=4
+2026-04-22 10:00:24,337 | INFO | todocliapp | USER API: User stats retrieved | user_id=5, total=4, completed=4
+2026-04-22 10:00:24,344 | INFO | todocliapp | DB API: Retrieved 4 tasks for user | user_id=5
+2026-04-22 10:00:24,345 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/auth/5/stats - Status: 200 - Time: 0.0220s - IP: 127.0.0.1
+2026-04-22 10:00:24,350 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db/ - Status: 200 - Time: 0.0300s - IP: 127.0.0.1
+2026-04-22 10:00:24,360 | INFO | todocliapp | USER API: Fetching user stats | user_id=5
+2026-04-22 10:00:24,366 | INFO | todocliapp | USER API: User stats retrieved | user_id=5, total=4, completed=4
+2026-04-22 10:00:24,367 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/auth/5/stats - Status: 200 - Time: 0.0090s - IP: 127.0.0.1
+2026-04-23 09:44:37,419 | INFO | todocliapp | APP: Starting FastAPI server on http://127.0.0.1:8000
+2026-04-23 09:44:40,880 | INFO | todocliapp | APP: FastAPI application starting up
+2026-04-23 09:44:47,385 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/ - Status: 404 - Time: 0.0040s - IP: 127.0.0.1
+2026-04-23 09:44:47,572 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/favicon.ico - Status: 404 - Time: 0.0000s - IP: 127.0.0.1
+2026-04-23 09:44:51,793 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/docs - Status: 200 - Time: 0.0000s - IP: 127.0.0.1
+2026-04-23 09:44:52,129 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/openapi.json - Status: 200 - Time: 0.1416s - IP: 127.0.0.1
+2026-04-23 09:45:20,744 | INFO | todocliapp | APP: FastAPI application shutting down
+2026-04-23 09:45:24,553 | INFO | todocliapp | APP: FastAPI application starting up
+2026-04-23 09:45:39,408 | INFO | todocliapp | AUTH: Login attempt | username=akshay
+2026-04-23 09:45:40,225 | INFO | todocliapp | AUTH: Access token created | user_id=5
+2026-04-23 09:45:40,225 | INFO | todocliapp | AUTH: Refresh token created | user_id=5
+2026-04-23 09:45:40,225 | INFO | todocliapp | AUTH: Login success | user_id=5
+2026-04-23 09:45:40,229 | INFO | todocliapp | REQUEST: POST http://127.0.0.1:8000/auth/login - Status: 200 - Time: 0.8332s - IP: 127.0.0.1
+2026-04-23 09:46:21,649 | INFO | todocliapp | AUTH: Token decoded | user_id=5
+2026-04-23 09:46:21,657 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-23 09:46:21,657 | INFO | todocliapp | DB API: Fetching tasks for user | user_id=5
+2026-04-23 09:46:21,657 | INFO | todocliapp | DB SERVICE: Fetching tasks for user | user_id=5
+2026-04-23 09:46:21,685 | INFO | todocliapp | DB STORAGE: Loaded user tasks | user_id=5 | count=4
+2026-04-23 09:46:21,705 | INFO | todocliapp | DB API: Retrieved 4 tasks for user | user_id=5
+2026-04-23 09:46:21,709 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db/ - Status: 200 - Time: 0.0680s - IP: 127.0.0.1
+2026-04-23 09:47:31,823 | WARNING | todocliapp | AUTH: Token expired
+2026-04-23 09:47:31,827 | WARNING | todocliapp | AUTH DEPENDENCY: Invalid or expired token
+2026-04-23 09:47:31,827 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db/ - Status: 401 - Time: 0.0080s - IP: 127.0.0.1
+2026-04-23 09:48:02,880 | INFO | todocliapp | AUTH: Refresh token request
+2026-04-23 09:48:02,880 | INFO | todocliapp | AUTH: Token decoded | user_id=5
+2026-04-23 09:48:02,884 | INFO | todocliapp | AUTH: Access token created | user_id=5
+2026-04-23 09:48:02,888 | INFO | todocliapp | AUTH: Access token refreshed | user_id=5
+2026-04-23 09:48:02,888 | INFO | todocliapp | REQUEST: POST http://127.0.0.1:8000/auth/refresh?refresh_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1IiwidXNlcm5hbWUiOiJha3NoYXkiLCJ0eXBlIjoicmVmcmVzaCIsImV4cCI6MTc3NzUyMjU0MH0.t89rBVbalXUnaNqpe0r-m-kdILjjAsC_tBxe-CTmrV0 - Status: 200 - Time: 0.0160s - IP: 127.0.0.1
+2026-04-23 09:48:23,482 | INFO | todocliapp | AUTH: Token decoded | user_id=5
+2026-04-23 09:48:23,486 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-23 09:48:23,490 | INFO | todocliapp | DB API: Fetching tasks for user | user_id=5
+2026-04-23 09:48:23,490 | INFO | todocliapp | DB SERVICE: Fetching tasks for user | user_id=5
+2026-04-23 09:48:23,490 | INFO | todocliapp | DB STORAGE: Loaded user tasks | user_id=5 | count=4
+2026-04-23 09:48:23,502 | INFO | todocliapp | DB API: Retrieved 4 tasks for user | user_id=5
+2026-04-23 09:48:23,502 | INFO | todocliapp | REQUEST: GET http://127.0.0.1:8000/tasks/db/ - Status: 200 - Time: 0.0240s - IP: 127.0.0.1
+2026-04-23 09:52:33,040 | INFO | todocliapp | REQUEST: OPTIONS http://localhost:8000/auth/login - Status: 200 - Time: 0.0000s - IP: 127.0.0.1
+2026-04-23 09:52:33,052 | INFO | todocliapp | AUTH: Login attempt | username=akshay
+2026-04-23 09:52:33,672 | INFO | todocliapp | AUTH: Access token created | user_id=5
+2026-04-23 09:52:33,672 | INFO | todocliapp | AUTH: Refresh token created | user_id=5
+2026-04-23 09:52:33,672 | INFO | todocliapp | AUTH: Login success | user_id=5
+2026-04-23 09:52:33,676 | INFO | todocliapp | REQUEST: POST http://localhost:8000/auth/login - Status: 200 - Time: 0.6278s - IP: 127.0.0.1
+2026-04-23 09:52:33,756 | INFO | todocliapp | REQUEST: OPTIONS http://localhost:8000/tasks/db - Status: 200 - Time: 0.0040s - IP: 127.0.0.1
+2026-04-23 09:52:33,760 | INFO | todocliapp | REQUEST: OPTIONS http://localhost:8000/tasks/db - Status: 200 - Time: 0.0040s - IP: 127.0.0.1
+2026-04-23 09:52:33,808 | INFO | todocliapp | REQUEST: GET http://localhost:8000/tasks/db - Status: 307 - Time: 0.0020s - IP: 127.0.0.1
+2026-04-23 09:52:33,814 | INFO | todocliapp | REQUEST: GET http://localhost:8000/tasks/db - Status: 307 - Time: 0.0004s - IP: 127.0.0.1
+2026-04-23 09:52:33,818 | INFO | todocliapp | REQUEST: OPTIONS http://localhost:8000/tasks/db/ - Status: 200 - Time: 0.0040s - IP: 127.0.0.1
+2026-04-23 09:52:33,826 | INFO | todocliapp | AUTH: Token decoded | user_id=5
+2026-04-23 09:52:33,835 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-23 09:52:33,835 | INFO | todocliapp | DB API: Fetching tasks for user | user_id=5
+2026-04-23 09:52:33,839 | INFO | todocliapp | DB SERVICE: Fetching tasks for user | user_id=5
+2026-04-23 09:52:33,843 | INFO | todocliapp | DB STORAGE: Loaded user tasks | user_id=5 | count=4
+2026-04-23 09:52:33,859 | INFO | todocliapp | DB API: Retrieved 4 tasks for user | user_id=5
+2026-04-23 09:52:33,863 | INFO | todocliapp | REQUEST: GET http://localhost:8000/tasks/db/ - Status: 200 - Time: 0.0366s - IP: 127.0.0.1
+2026-04-23 09:52:33,875 | INFO | todocliapp | REQUEST: OPTIONS http://localhost:8000/auth/5/stats - Status: 200 - Time: 0.0000s - IP: 127.0.0.1
+2026-04-23 09:52:33,879 | INFO | todocliapp | AUTH: Token decoded | user_id=5
+2026-04-23 09:52:33,884 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-23 09:52:33,884 | INFO | todocliapp | DB API: Fetching tasks for user | user_id=5
+2026-04-23 09:52:33,888 | INFO | todocliapp | DB SERVICE: Fetching tasks for user | user_id=5
+2026-04-23 09:52:33,892 | INFO | todocliapp | DB STORAGE: Loaded user tasks | user_id=5 | count=4
+2026-04-23 09:52:33,920 | INFO | todocliapp | DB API: Retrieved 4 tasks for user | user_id=5
+2026-04-23 09:52:33,924 | INFO | todocliapp | REQUEST: GET http://localhost:8000/tasks/db/ - Status: 200 - Time: 0.0531s - IP: 127.0.0.1
+2026-04-23 09:52:34,032 | INFO | todocliapp | REQUEST: GET http://localhost:8000/auth/5/stats - Status: 200 - Time: 0.1400s - IP: 127.0.0.1
+2026-04-23 09:52:34,052 | INFO | todocliapp | REQUEST: GET http://localhost:8000/auth/5/stats - Status: 200 - Time: 0.0160s - IP: 127.0.0.1
+2026-04-23 09:53:56,688 | INFO | todocliapp | REQUEST: GET http://localhost:8000/tasks/db - Status: 307 - Time: 0.0010s - IP: 127.0.0.1
+2026-04-23 09:53:56,692 | INFO | todocliapp | REQUEST: GET http://localhost:8000/tasks/db - Status: 307 - Time: 0.0010s - IP: 127.0.0.1
+2026-04-23 09:53:56,697 | WARNING | todocliapp | AUTH: Token expired
+2026-04-23 09:53:56,697 | WARNING | todocliapp | AUTH DEPENDENCY: Invalid or expired token
+2026-04-23 09:53:56,699 | INFO | todocliapp | REQUEST: GET http://localhost:8000/tasks/db/ - Status: 401 - Time: 0.0030s - IP: 127.0.0.1
+2026-04-23 09:53:56,704 | WARNING | todocliapp | AUTH: Token expired
+2026-04-23 09:53:56,704 | WARNING | todocliapp | AUTH DEPENDENCY: Invalid or expired token
+2026-04-23 09:53:56,705 | INFO | todocliapp | REQUEST: GET http://localhost:8000/tasks/db/ - Status: 401 - Time: 0.0040s - IP: 127.0.0.1
+2026-04-23 09:53:56,708 | INFO | todocliapp | REQUEST: OPTIONS http://localhost:8000/auth/refresh - Status: 200 - Time: 0.0000s - IP: 127.0.0.1
+2026-04-23 09:53:56,711 | INFO | todocliapp | REQUEST: OPTIONS http://localhost:8000/auth/refresh - Status: 200 - Time: 0.0000s - IP: 127.0.0.1
+2026-04-23 09:53:56,719 | INFO | todocliapp | REQUEST: POST http://localhost:8000/auth/refresh - Status: 422 - Time: 0.0050s - IP: 127.0.0.1
+2026-04-23 09:53:56,724 | INFO | todocliapp | REQUEST: POST http://localhost:8000/auth/refresh - Status: 422 - Time: 0.0030s - IP: 127.0.0.1
+2026-04-23 09:54:31,314 | INFO | todocliapp | AUTH: Login attempt | username=akshay
+2026-04-23 09:54:31,545 | INFO | todocliapp | AUTH: Access token created | user_id=5
+2026-04-23 09:54:31,546 | INFO | todocliapp | AUTH: Refresh token created | user_id=5
+2026-04-23 09:54:31,546 | INFO | todocliapp | AUTH: Login success | user_id=5
+2026-04-23 09:54:31,547 | INFO | todocliapp | REQUEST: POST http://localhost:8000/auth/login - Status: 200 - Time: 0.2360s - IP: 127.0.0.1
+2026-04-23 09:54:31,575 | INFO | todocliapp | REQUEST: GET http://localhost:8000/tasks/db - Status: 307 - Time: 0.0000s - IP: 127.0.0.1
+2026-04-23 09:54:31,579 | INFO | todocliapp | REQUEST: GET http://localhost:8000/tasks/db - Status: 307 - Time: 0.0010s - IP: 127.0.0.1
+2026-04-23 09:54:31,583 | INFO | todocliapp | AUTH: Token decoded | user_id=5
+2026-04-23 09:54:31,585 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-23 09:54:31,586 | INFO | todocliapp | DB API: Fetching tasks for user | user_id=5
+2026-04-23 09:54:31,586 | INFO | todocliapp | DB SERVICE: Fetching tasks for user | user_id=5
+2026-04-23 09:54:31,588 | INFO | todocliapp | DB STORAGE: Loaded user tasks | user_id=5 | count=4
+2026-04-23 09:54:31,593 | INFO | todocliapp | DB API: Retrieved 4 tasks for user | user_id=5
+2026-04-23 09:54:31,594 | INFO | todocliapp | REQUEST: GET http://localhost:8000/tasks/db/ - Status: 200 - Time: 0.0150s - IP: 127.0.0.1
+2026-04-23 09:54:31,600 | INFO | todocliapp | AUTH: Token decoded | user_id=5
+2026-04-23 09:54:31,603 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-23 09:54:31,604 | INFO | todocliapp | DB API: Fetching tasks for user | user_id=5
+2026-04-23 09:54:31,605 | INFO | todocliapp | DB SERVICE: Fetching tasks for user | user_id=5
+2026-04-23 09:54:31,607 | INFO | todocliapp | DB STORAGE: Loaded user tasks | user_id=5 | count=4
+2026-04-23 09:54:31,615 | INFO | todocliapp | REQUEST: GET http://localhost:8000/auth/5/stats - Status: 200 - Time: 0.0160s - IP: 127.0.0.1
+2026-04-23 09:54:31,617 | INFO | todocliapp | DB API: Retrieved 4 tasks for user | user_id=5
+2026-04-23 09:54:31,621 | INFO | todocliapp | REQUEST: GET http://localhost:8000/tasks/db/ - Status: 200 - Time: 0.0230s - IP: 127.0.0.1
+2026-04-23 09:54:31,638 | INFO | todocliapp | REQUEST: GET http://localhost:8000/auth/5/stats - Status: 200 - Time: 0.0080s - IP: 127.0.0.1
+2026-04-23 09:55:40,028 | INFO | todocliapp | REQUEST: GET http://localhost:8000/tasks/db - Status: 307 - Time: 0.0010s - IP: 127.0.0.1
+2026-04-23 09:55:40,032 | INFO | todocliapp | REQUEST: GET http://localhost:8000/tasks/db - Status: 307 - Time: 0.0010s - IP: 127.0.0.1
+2026-04-23 09:55:40,037 | WARNING | todocliapp | AUTH: Token expired
+2026-04-23 09:55:40,037 | WARNING | todocliapp | AUTH DEPENDENCY: Invalid or expired token
+2026-04-23 09:55:40,039 | INFO | todocliapp | REQUEST: GET http://localhost:8000/tasks/db/ - Status: 401 - Time: 0.0050s - IP: 127.0.0.1
+2026-04-23 09:55:40,043 | WARNING | todocliapp | AUTH: Token expired
+2026-04-23 09:55:40,043 | WARNING | todocliapp | AUTH DEPENDENCY: Invalid or expired token
+2026-04-23 09:55:40,044 | INFO | todocliapp | REQUEST: GET http://localhost:8000/tasks/db/ - Status: 401 - Time: 0.0020s - IP: 127.0.0.1
+2026-04-23 09:55:40,048 | INFO | todocliapp | REQUEST: POST http://localhost:8000/auth/refresh - Status: 422 - Time: 0.0020s - IP: 127.0.0.1
+2026-04-23 09:55:40,053 | INFO | todocliapp | REQUEST: POST http://localhost:8000/auth/refresh - Status: 422 - Time: 0.0020s - IP: 127.0.0.1
+2026-04-23 09:59:42,139 | INFO | todocliapp | AUTH: Login attempt | username=akshay
+2026-04-23 09:59:42,380 | INFO | todocliapp | AUTH: Access token created | user_id=5
+2026-04-23 09:59:42,381 | INFO | todocliapp | AUTH: Refresh token created | user_id=5
+2026-04-23 09:59:42,381 | INFO | todocliapp | AUTH: Login success | user_id=5
+2026-04-23 09:59:42,382 | INFO | todocliapp | REQUEST: POST http://localhost:8000/auth/login - Status: 200 - Time: 0.2456s - IP: 127.0.0.1
+2026-04-23 09:59:42,410 | INFO | todocliapp | REQUEST: GET http://localhost:8000/tasks/db - Status: 307 - Time: 0.0010s - IP: 127.0.0.1
+2026-04-23 09:59:42,415 | INFO | todocliapp | REQUEST: GET http://localhost:8000/tasks/db - Status: 307 - Time: 0.0030s - IP: 127.0.0.1
+2026-04-23 09:59:42,418 | INFO | todocliapp | AUTH: Token decoded | user_id=5
+2026-04-23 09:59:42,420 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-23 09:59:42,421 | INFO | todocliapp | DB API: Fetching tasks for user | user_id=5
+2026-04-23 09:59:42,421 | INFO | todocliapp | DB SERVICE: Fetching tasks for user | user_id=5
+2026-04-23 09:59:42,423 | INFO | todocliapp | DB STORAGE: Loaded user tasks | user_id=5 | count=4
+2026-04-23 09:59:42,426 | INFO | todocliapp | DB API: Retrieved 4 tasks for user | user_id=5
+2026-04-23 09:59:42,428 | INFO | todocliapp | REQUEST: GET http://localhost:8000/tasks/db/ - Status: 200 - Time: 0.0140s - IP: 127.0.0.1
+2026-04-23 09:59:42,431 | INFO | todocliapp | AUTH: Token decoded | user_id=5
+2026-04-23 09:59:42,433 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-23 09:59:42,435 | INFO | todocliapp | DB API: Fetching tasks for user | user_id=5
+2026-04-23 09:59:42,435 | INFO | todocliapp | DB SERVICE: Fetching tasks for user | user_id=5
+2026-04-23 09:59:42,439 | INFO | todocliapp | DB STORAGE: Loaded user tasks | user_id=5 | count=4
+2026-04-23 09:59:42,446 | INFO | todocliapp | REQUEST: GET http://localhost:8000/auth/5/stats - Status: 200 - Time: 0.0120s - IP: 127.0.0.1
+2026-04-23 09:59:42,446 | INFO | todocliapp | DB API: Retrieved 4 tasks for user | user_id=5
+2026-04-23 09:59:42,450 | INFO | todocliapp | REQUEST: GET http://localhost:8000/tasks/db/ - Status: 200 - Time: 0.0200s - IP: 127.0.0.1
+2026-04-23 09:59:42,463 | INFO | todocliapp | REQUEST: GET http://localhost:8000/auth/5/stats - Status: 200 - Time: 0.0080s - IP: 127.0.0.1
+2026-04-23 10:00:28,630 | INFO | todocliapp | REQUEST: POST http://localhost:8000/auth/refresh - Status: 422 - Time: 0.0040s - IP: 127.0.0.1
+2026-04-23 10:00:28,631 | INFO | todocliapp | REQUEST: POST http://localhost:8000/auth/refresh - Status: 422 - Time: 0.0040s - IP: 127.0.0.1
+2026-04-23 10:03:19,422 | INFO | todocliapp | REQUEST: OPTIONS http://localhost:8000/auth/login - Status: 200 - Time: 0.0000s - IP: 127.0.0.1
+2026-04-23 10:03:19,426 | INFO | todocliapp | AUTH: Login attempt | username=akshay
+2026-04-23 10:03:19,664 | INFO | todocliapp | AUTH: Access token created | user_id=5
+2026-04-23 10:03:19,664 | INFO | todocliapp | AUTH: Refresh token created | user_id=5
+2026-04-23 10:03:19,665 | INFO | todocliapp | AUTH: Login success | user_id=5
+2026-04-23 10:03:19,666 | INFO | todocliapp | REQUEST: POST http://localhost:8000/auth/login - Status: 200 - Time: 0.2410s - IP: 127.0.0.1
+2026-04-23 10:03:19,689 | INFO | todocliapp | REQUEST: OPTIONS http://localhost:8000/tasks/db - Status: 200 - Time: 0.0000s - IP: 127.0.0.1
+2026-04-23 10:03:19,691 | INFO | todocliapp | REQUEST: OPTIONS http://localhost:8000/tasks/db - Status: 200 - Time: 0.0010s - IP: 127.0.0.1
+2026-04-23 10:03:19,695 | INFO | todocliapp | REQUEST: GET http://localhost:8000/tasks/db - Status: 307 - Time: 0.0010s - IP: 127.0.0.1
+2026-04-23 10:03:19,698 | INFO | todocliapp | REQUEST: GET http://localhost:8000/tasks/db - Status: 307 - Time: 0.0010s - IP: 127.0.0.1
+2026-04-23 10:03:19,698 | INFO | todocliapp | REQUEST: OPTIONS http://localhost:8000/tasks/db/ - Status: 200 - Time: 0.0010s - IP: 127.0.0.1
+2026-04-23 10:03:19,702 | INFO | todocliapp | AUTH: Token decoded | user_id=5
+2026-04-23 10:03:19,704 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-23 10:03:19,704 | INFO | todocliapp | DB API: Fetching tasks for user | user_id=5
+2026-04-23 10:03:19,704 | INFO | todocliapp | DB SERVICE: Fetching tasks for user | user_id=5
+2026-04-23 10:03:19,706 | INFO | todocliapp | DB STORAGE: Loaded user tasks | user_id=5 | count=4
+2026-04-23 10:03:19,710 | INFO | todocliapp | DB API: Retrieved 4 tasks for user | user_id=5
+2026-04-23 10:03:19,711 | INFO | todocliapp | REQUEST: GET http://localhost:8000/tasks/db/ - Status: 200 - Time: 0.0110s - IP: 127.0.0.1
+2026-04-23 10:03:19,718 | INFO | todocliapp | AUTH: Token decoded | user_id=5
+2026-04-23 10:03:19,720 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-23 10:03:19,721 | INFO | todocliapp | REQUEST: OPTIONS http://localhost:8000/auth/5/stats - Status: 200 - Time: 0.0040s - IP: 127.0.0.1
+2026-04-23 10:03:19,721 | INFO | todocliapp | DB API: Fetching tasks for user | user_id=5
+2026-04-23 10:03:19,722 | INFO | todocliapp | DB SERVICE: Fetching tasks for user | user_id=5
+2026-04-23 10:03:19,723 | INFO | todocliapp | DB STORAGE: Loaded user tasks | user_id=5 | count=4
+2026-04-23 10:03:19,730 | INFO | todocliapp | DB API: Retrieved 4 tasks for user | user_id=5
+2026-04-23 10:03:19,733 | INFO | todocliapp | REQUEST: GET http://localhost:8000/tasks/db/ - Status: 200 - Time: 0.0180s - IP: 127.0.0.1
+2026-04-23 10:03:19,736 | INFO | todocliapp | REQUEST: GET http://localhost:8000/auth/5/stats - Status: 200 - Time: 0.0120s - IP: 127.0.0.1
+2026-04-23 10:03:19,744 | INFO | todocliapp | REQUEST: GET http://localhost:8000/auth/5/stats - Status: 200 - Time: 0.0050s - IP: 127.0.0.1
+2026-04-23 10:03:26,570 | INFO | todocliapp | AUTH: Refresh token request
+2026-04-23 10:03:26,570 | INFO | todocliapp | AUTH: Token decoded | user_id=5
+2026-04-23 10:03:26,573 | INFO | todocliapp | AUTH: Access token created | user_id=5
+2026-04-23 10:03:26,573 | INFO | todocliapp | AUTH: Access token refreshed | user_id=5
+2026-04-23 10:03:26,574 | INFO | todocliapp | REQUEST: POST http://localhost:8000/auth/refresh?refresh_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1IiwidXNlcm5hbWUiOiJha3NoYXkiLCJ0eXBlIjoicmVmcmVzaCIsImV4cCI6MTc3NzUyMzU5OX0.7mt5XeRywxd-qsyes3fIVLIal1U833WTMQXuvXKELDU - Status: 200 - Time: 0.0060s - IP: 127.0.0.1
+2026-04-23 10:03:26,579 | INFO | todocliapp | AUTH: Refresh token request
+2026-04-23 10:03:26,579 | INFO | todocliapp | AUTH: Token decoded | user_id=5
+2026-04-23 10:03:26,582 | INFO | todocliapp | AUTH: Access token created | user_id=5
+2026-04-23 10:03:26,582 | INFO | todocliapp | AUTH: Access token refreshed | user_id=5
+2026-04-23 10:03:26,583 | INFO | todocliapp | REQUEST: POST http://localhost:8000/auth/refresh?refresh_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1IiwidXNlcm5hbWUiOiJha3NoYXkiLCJ0eXBlIjoicmVmcmVzaCIsImV4cCI6MTc3NzUyMzU5OX0.7mt5XeRywxd-qsyes3fIVLIal1U833WTMQXuvXKELDU - Status: 200 - Time: 0.0060s - IP: 127.0.0.1
+2026-04-23 10:03:26,593 | INFO | todocliapp | REQUEST: GET http://localhost:8000/tasks/db - Status: 307 - Time: 0.0000s - IP: 127.0.0.1
+2026-04-23 10:03:26,597 | INFO | todocliapp | REQUEST: GET http://localhost:8000/tasks/db - Status: 307 - Time: 0.0010s - IP: 127.0.0.1
+2026-04-23 10:03:26,602 | INFO | todocliapp | AUTH: Token decoded | user_id=5
+2026-04-23 10:03:26,604 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-23 10:03:26,604 | INFO | todocliapp | DB API: Fetching tasks for user | user_id=5
+2026-04-23 10:03:26,605 | INFO | todocliapp | DB SERVICE: Fetching tasks for user | user_id=5
+2026-04-23 10:03:26,606 | INFO | todocliapp | DB STORAGE: Loaded user tasks | user_id=5 | count=4
+2026-04-23 10:03:26,611 | INFO | todocliapp | DB API: Retrieved 4 tasks for user | user_id=5
+2026-04-23 10:03:26,612 | INFO | todocliapp | REQUEST: GET http://localhost:8000/tasks/db/ - Status: 200 - Time: 0.0120s - IP: 127.0.0.1
+2026-04-23 10:03:26,616 | INFO | todocliapp | AUTH: Token decoded | user_id=5
+2026-04-23 10:03:26,619 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-23 10:03:26,620 | INFO | todocliapp | DB API: Fetching tasks for user | user_id=5
+2026-04-23 10:03:26,621 | INFO | todocliapp | DB SERVICE: Fetching tasks for user | user_id=5
+2026-04-23 10:03:26,623 | INFO | todocliapp | DB STORAGE: Loaded user tasks | user_id=5 | count=4
+2026-04-23 10:03:26,631 | INFO | todocliapp | DB API: Retrieved 4 tasks for user | user_id=5
+2026-04-23 10:03:26,632 | INFO | todocliapp | REQUEST: GET http://localhost:8000/tasks/db/ - Status: 200 - Time: 0.0170s - IP: 127.0.0.1
+2026-04-23 10:03:26,644 | INFO | todocliapp | REQUEST: GET http://localhost:8000/auth/5/stats - Status: 200 - Time: 0.0080s - IP: 127.0.0.1
+2026-04-23 10:03:26,654 | INFO | todocliapp | REQUEST: GET http://localhost:8000/auth/5/stats - Status: 200 - Time: 0.0070s - IP: 127.0.0.1
+2026-04-23 10:03:54,388 | INFO | todocliapp | AUTH: Refresh token request
+2026-04-23 10:03:54,388 | INFO | todocliapp | AUTH: Token decoded | user_id=5
+2026-04-23 10:03:54,390 | INFO | todocliapp | AUTH: Refresh token request
+2026-04-23 10:03:54,390 | INFO | todocliapp | AUTH: Token decoded | user_id=5
+2026-04-23 10:03:54,391 | INFO | todocliapp | AUTH: Access token created | user_id=5
+2026-04-23 10:03:54,392 | INFO | todocliapp | AUTH: Access token refreshed | user_id=5
+2026-04-23 10:03:54,393 | INFO | todocliapp | AUTH: Access token created | user_id=5
+2026-04-23 10:03:54,393 | INFO | todocliapp | AUTH: Access token refreshed | user_id=5
+2026-04-23 10:03:54,394 | INFO | todocliapp | REQUEST: POST http://localhost:8000/auth/refresh?refresh_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1IiwidXNlcm5hbWUiOiJha3NoYXkiLCJ0eXBlIjoicmVmcmVzaCIsImV4cCI6MTc3NzUyMzU5OX0.7mt5XeRywxd-qsyes3fIVLIal1U833WTMQXuvXKELDU - Status: 200 - Time: 0.0130s - IP: 127.0.0.1
+2026-04-23 10:03:54,396 | INFO | todocliapp | REQUEST: POST http://localhost:8000/auth/refresh?refresh_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1IiwidXNlcm5hbWUiOiJha3NoYXkiLCJ0eXBlIjoicmVmcmVzaCIsImV4cCI6MTc3NzUyMzU5OX0.7mt5XeRywxd-qsyes3fIVLIal1U833WTMQXuvXKELDU - Status: 200 - Time: 0.0120s - IP: 127.0.0.1
+2026-04-23 10:03:54,407 | INFO | todocliapp | REQUEST: GET http://localhost:8000/tasks/db - Status: 307 - Time: 0.0010s - IP: 127.0.0.1
+2026-04-23 10:03:54,410 | INFO | todocliapp | REQUEST: GET http://localhost:8000/tasks/db - Status: 307 - Time: 0.0010s - IP: 127.0.0.1
+2026-04-23 10:03:54,412 | INFO | todocliapp | AUTH: Token decoded | user_id=5
+2026-04-23 10:03:54,414 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-23 10:03:54,415 | INFO | todocliapp | DB API: Fetching tasks for user | user_id=5
+2026-04-23 10:03:54,415 | INFO | todocliapp | DB SERVICE: Fetching tasks for user | user_id=5
+2026-04-23 10:03:54,417 | INFO | todocliapp | DB STORAGE: Loaded user tasks | user_id=5 | count=4
+2026-04-23 10:03:54,421 | INFO | todocliapp | DB API: Retrieved 4 tasks for user | user_id=5
+2026-04-23 10:03:54,423 | INFO | todocliapp | REQUEST: GET http://localhost:8000/tasks/db/ - Status: 200 - Time: 0.0120s - IP: 127.0.0.1
+2026-04-23 10:03:54,427 | INFO | todocliapp | AUTH: Token decoded | user_id=5
+2026-04-23 10:03:54,429 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-23 10:03:54,430 | INFO | todocliapp | DB API: Fetching tasks for user | user_id=5
+2026-04-23 10:03:54,431 | INFO | todocliapp | DB SERVICE: Fetching tasks for user | user_id=5
+2026-04-23 10:03:54,433 | INFO | todocliapp | DB STORAGE: Loaded user tasks | user_id=5 | count=4
+2026-04-23 10:03:54,440 | INFO | todocliapp | DB API: Retrieved 4 tasks for user | user_id=5
+2026-04-23 10:03:54,440 | INFO | todocliapp | REQUEST: GET http://localhost:8000/auth/5/stats - Status: 200 - Time: 0.0130s - IP: 127.0.0.1
+2026-04-23 10:03:54,443 | INFO | todocliapp | REQUEST: GET http://localhost:8000/tasks/db/ - Status: 200 - Time: 0.0180s - IP: 127.0.0.1
+2026-04-23 10:03:54,454 | INFO | todocliapp | REQUEST: GET http://localhost:8000/auth/5/stats - Status: 200 - Time: 0.0070s - IP: 127.0.0.1
+2026-04-23 10:03:55,237 | INFO | todocliapp | AUTH: Refresh token request
+2026-04-23 10:03:55,237 | INFO | todocliapp | AUTH: Refresh token request
+2026-04-23 10:03:55,238 | INFO | todocliapp | AUTH: Token decoded | user_id=5
+2026-04-23 10:03:55,238 | INFO | todocliapp | AUTH: Token decoded | user_id=5
+2026-04-23 10:03:55,241 | INFO | todocliapp | AUTH: Access token created | user_id=5
+2026-04-23 10:03:55,241 | INFO | todocliapp | AUTH: Access token created | user_id=5
+2026-04-23 10:03:55,241 | INFO | todocliapp | AUTH: Access token refreshed | user_id=5
+2026-04-23 10:03:55,242 | INFO | todocliapp | AUTH: Access token refreshed | user_id=5
+2026-04-23 10:03:55,243 | INFO | todocliapp | REQUEST: POST http://localhost:8000/auth/refresh?refresh_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1IiwidXNlcm5hbWUiOiJha3NoYXkiLCJ0eXBlIjoicmVmcmVzaCIsImV4cCI6MTc3NzUyMzU5OX0.7mt5XeRywxd-qsyes3fIVLIal1U833WTMQXuvXKELDU - Status: 200 - Time: 0.0100s - IP: 127.0.0.1
+2026-04-23 10:03:55,243 | INFO | todocliapp | REQUEST: POST http://localhost:8000/auth/refresh?refresh_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1IiwidXNlcm5hbWUiOiJha3NoYXkiLCJ0eXBlIjoicmVmcmVzaCIsImV4cCI6MTc3NzUyMzU5OX0.7mt5XeRywxd-qsyes3fIVLIal1U833WTMQXuvXKELDU - Status: 200 - Time: 0.0080s - IP: 127.0.0.1
+2026-04-23 10:03:55,257 | INFO | todocliapp | REQUEST: GET http://localhost:8000/tasks/db - Status: 307 - Time: 0.0010s - IP: 127.0.0.1
+2026-04-23 10:03:55,261 | INFO | todocliapp | REQUEST: GET http://localhost:8000/tasks/db - Status: 307 - Time: 0.0010s - IP: 127.0.0.1
+2026-04-23 10:03:55,263 | INFO | todocliapp | AUTH: Token decoded | user_id=5
+2026-04-23 10:03:55,265 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-23 10:03:55,266 | INFO | todocliapp | DB API: Fetching tasks for user | user_id=5
+2026-04-23 10:03:55,266 | INFO | todocliapp | DB SERVICE: Fetching tasks for user | user_id=5
+2026-04-23 10:03:55,268 | INFO | todocliapp | DB STORAGE: Loaded user tasks | user_id=5 | count=4
+2026-04-23 10:03:55,272 | INFO | todocliapp | DB API: Retrieved 4 tasks for user | user_id=5
+2026-04-23 10:03:55,273 | INFO | todocliapp | REQUEST: GET http://localhost:8000/tasks/db/ - Status: 200 - Time: 0.0120s - IP: 127.0.0.1
+2026-04-23 10:03:55,277 | INFO | todocliapp | AUTH: Token decoded | user_id=5
+2026-04-23 10:03:55,278 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-23 10:03:55,280 | INFO | todocliapp | DB API: Fetching tasks for user | user_id=5
+2026-04-23 10:03:55,280 | INFO | todocliapp | DB SERVICE: Fetching tasks for user | user_id=5
+2026-04-23 10:03:55,283 | INFO | todocliapp | DB STORAGE: Loaded user tasks | user_id=5 | count=4
+2026-04-23 10:03:55,288 | INFO | todocliapp | DB API: Retrieved 4 tasks for user | user_id=5
+2026-04-23 10:03:55,289 | INFO | todocliapp | REQUEST: GET http://localhost:8000/auth/5/stats - Status: 200 - Time: 0.0100s - IP: 127.0.0.1
+2026-04-23 10:03:55,291 | INFO | todocliapp | REQUEST: GET http://localhost:8000/tasks/db/ - Status: 200 - Time: 0.0140s - IP: 127.0.0.1
+2026-04-23 10:03:55,301 | INFO | todocliapp | REQUEST: GET http://localhost:8000/auth/5/stats - Status: 200 - Time: 0.0060s - IP: 127.0.0.1
+2026-04-23 10:03:56,642 | INFO | todocliapp | AUTH: Refresh token request
+2026-04-23 10:03:56,642 | INFO | todocliapp | AUTH: Refresh token request
+2026-04-23 10:03:56,642 | INFO | todocliapp | AUTH: Token decoded | user_id=5
+2026-04-23 10:03:56,643 | INFO | todocliapp | AUTH: Token decoded | user_id=5
+2026-04-23 10:03:56,645 | INFO | todocliapp | AUTH: Access token created | user_id=5
+2026-04-23 10:03:56,645 | INFO | todocliapp | AUTH: Access token created | user_id=5
+2026-04-23 10:03:56,646 | INFO | todocliapp | AUTH: Access token refreshed | user_id=5
+2026-04-23 10:03:56,646 | INFO | todocliapp | AUTH: Access token refreshed | user_id=5
+2026-04-23 10:03:56,647 | INFO | todocliapp | REQUEST: POST http://localhost:8000/auth/refresh?refresh_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1IiwidXNlcm5hbWUiOiJha3NoYXkiLCJ0eXBlIjoicmVmcmVzaCIsImV4cCI6MTc3NzUyMzU5OX0.7mt5XeRywxd-qsyes3fIVLIal1U833WTMQXuvXKELDU - Status: 200 - Time: 0.0070s - IP: 127.0.0.1
+2026-04-23 10:03:56,648 | INFO | todocliapp | REQUEST: POST http://localhost:8000/auth/refresh?refresh_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1IiwidXNlcm5hbWUiOiJha3NoYXkiLCJ0eXBlIjoicmVmcmVzaCIsImV4cCI6MTc3NzUyMzU5OX0.7mt5XeRywxd-qsyes3fIVLIal1U833WTMQXuvXKELDU - Status: 200 - Time: 0.0090s - IP: 127.0.0.1
+2026-04-23 10:03:56,657 | INFO | todocliapp | REQUEST: GET http://localhost:8000/tasks/db - Status: 307 - Time: 0.0010s - IP: 127.0.0.1
+2026-04-23 10:03:56,660 | INFO | todocliapp | REQUEST: GET http://localhost:8000/tasks/db - Status: 307 - Time: 0.0010s - IP: 127.0.0.1
+2026-04-23 10:03:56,663 | INFO | todocliapp | AUTH: Token decoded | user_id=5
+2026-04-23 10:03:56,666 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-23 10:03:56,667 | INFO | todocliapp | DB API: Fetching tasks for user | user_id=5
+2026-04-23 10:03:56,667 | INFO | todocliapp | DB SERVICE: Fetching tasks for user | user_id=5
+2026-04-23 10:03:56,669 | INFO | todocliapp | DB STORAGE: Loaded user tasks | user_id=5 | count=4
+2026-04-23 10:03:56,674 | INFO | todocliapp | DB API: Retrieved 4 tasks for user | user_id=5
+2026-04-23 10:03:56,675 | INFO | todocliapp | REQUEST: GET http://localhost:8000/tasks/db/ - Status: 200 - Time: 0.0143s - IP: 127.0.0.1
+2026-04-23 10:03:56,682 | INFO | todocliapp | AUTH: Token decoded | user_id=5
+2026-04-23 10:03:56,684 | INFO | todocliapp | AUTH DEPENDENCY: Current user extracted | user_id=5 | username=akshay
+2026-04-23 10:03:56,685 | INFO | todocliapp | DB API: Fetching tasks for user | user_id=5
+2026-04-23 10:03:56,685 | INFO | todocliapp | DB SERVICE: Fetching tasks for user | user_id=5
+2026-04-23 10:03:56,688 | INFO | todocliapp | DB STORAGE: Loaded user tasks | user_id=5 | count=4
+2026-04-23 10:03:56,693 | INFO | todocliapp | DB API: Retrieved 4 tasks for user | user_id=5
+2026-04-23 10:03:56,693 | INFO | todocliapp | REQUEST: GET http://localhost:8000/auth/5/stats - Status: 200 - Time: 0.0120s - IP: 127.0.0.1
+2026-04-23 10:03:56,696 | INFO | todocliapp | REQUEST: GET http://localhost:8000/tasks/db/ - Status: 200 - Time: 0.0170s - IP: 127.0.0.1
+2026-04-23 10:03:56,705 | INFO | todocliapp | REQUEST: GET http://localhost:8000/auth/5/stats - Status: 200 - Time: 0.0050s - IP: 127.0.0.1
