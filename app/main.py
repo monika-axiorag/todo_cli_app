@@ -18,7 +18,8 @@ from app.db.session import engine  # Import database engine
 from app.models.task import Task  # Import Task model
 from app.models.user import User  # Import User model
 from app.db.base import Base  # Import base class for SQLAlchemy models
-
+from dotenv import load_dotenv
+load_dotenv()
 # Ensure database schema exists before table creation.
 with engine.begin() as conn:
     conn.exec_driver_sql("CREATE SCHEMA IF NOT EXISTS todo")  # Create 'todo' schema if it doesn't exist
@@ -54,7 +55,6 @@ app.add_middleware(SlowAPIMiddleware)  # Add rate limiting middleware
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "https://chatgpt.com",
         "http://localhost:5173",
         "http://127.0.0.1:5173",
         "http://localhost:3000",],  # Configure for production

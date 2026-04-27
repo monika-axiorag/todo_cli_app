@@ -7,7 +7,9 @@ import API from "../api";
 export default function Dashboard() {
   const navigate = useNavigate();
 
-  const user = JSON.parse(localStorage.getItem("user"));
+  const user = JSON.parse(
+  localStorage.getItem("user") || "{}"
+);
 
   const [tasks, setTasks] = useState([]);
   const [stats, setStats] = useState({

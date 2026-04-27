@@ -101,8 +101,6 @@ class UserResponse(UserBase):
     class Config:
         from_attributes = True
 
-    class Config:
-        from_attributes = True
 
 
 class UserLogin(BaseModel):
@@ -114,6 +112,14 @@ class UserLogin(BaseModel):
 class TokenResponse(BaseModel):
     """Schema for JWT token response."""
     access_token: str = Field(..., description="JWT access token")
+    token_type: str = Field(default="bearer", description="Token type")
+    user: UserResponse = Field(..., description="User information")
+
+
+class OAuthResponse(BaseModel):
+    """Schema for OAuth login response."""
+    access_token: str = Field(..., description="JWT access token")
+    refresh_token: str = Field(..., description="JWT refresh token")
     token_type: str = Field(default="bearer", description="Token type")
     user: UserResponse = Field(..., description="User information")
 

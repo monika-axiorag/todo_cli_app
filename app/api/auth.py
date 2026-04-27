@@ -1,6 +1,9 @@
 # app/api/auth.py
 
+import secrets
+
 from fastapi import APIRouter, Depends, HTTPException
+from fastapi.responses import RedirectResponse
 from sqlalchemy.orm import Session
 from sqlalchemy import func
 
@@ -8,7 +11,7 @@ from app.schemas.task import (
     UserCreate,
     UserResponse,
     UserLogin,
-    TokenResponse,
+    OAuthResponse,
     UserWithTasks,
     UserStats,
 )
@@ -24,6 +27,9 @@ from app.utils.auth import (
     create_refresh_token,
     decode_access_token,
     decode_refresh_token,
+    get_google_auth_url,
+    exchange_google_code_for_tokens,
+    get_google_user_info,
 )
 
 from app.models.task import UserTask
@@ -40,7 +46,6 @@ def register(user: UserCreate, db: Session = Depends(get_db)):
     """
     Register new user.
     """
-
     try:
         logger.info(
             f"AUTH: Registration attempt | username={user.username}"
@@ -74,7 +79,7 @@ def register(user: UserCreate, db: Session = Depends(get_db)):
 
         created_user = user_service.create_user(
             db=db,
-            user=user,
+            user_data=user,
             hashed_password=hashed_password,
         )
 
@@ -102,7 +107,7 @@ def register(user: UserCreate, db: Session = Depends(get_db)):
 # =====================================================
 
 
-@router.post("/login", response_model=dict)
+@router.post("/login", response_model=OAuthResponse)
 def login(
     credentials: UserLogin,
     db: Session = Depends(get_db),
@@ -110,7 +115,6 @@ def login(
     """
     Login user and return access + refresh token.
     """
-
     try:
         logger.info(
             f"AUTH: Login attempt | username={credentials.username}"
@@ -164,12 +168,110 @@ def login(
         logger.error(
             f"AUTH: Login failed | error={str(e)}"
         )
-
         raise HTTPException(
             status_code=500,
             detail="Login failed",
         )
 
+
+# =====================================================
+# GOOGLE LOGIN
+# =====================================================
+
+
+@router.get("/google/login")
+def google_login():
+    """
+    Redirect user to Google OAuth consent page.
+    """
+    try:
+        state = secrets.token_urlsafe(16)
+        auth_url = get_google_auth_url(state)
+        return RedirectResponse(auth_url)
+
+    except Exception as e:
+        logger.error(
+            f"AUTH: Google login redirect failed | error={str(e)}"
+        )
+
+        raise HTTPException(
+            status_code=500,
+            detail="Failed to start Google OAuth",
+        )
+
+
+@router.get("/google/callback")
+def google_callback(
+    code: str,
+    db: Session = Depends(get_db),
+):
+    try:
+        token_data = exchange_google_code_for_tokens(code)
+
+        user_info = get_google_user_info(
+            token_data["access_token"]
+        )
+
+        if not user_info:
+            raise HTTPException(
+                status_code=400,
+                detail="Failed to fetch Google user info",
+            )
+
+        email = user_info.get("email")
+
+        if not email:
+            raise HTTPException(
+                status_code=400,
+                detail="Google email not found",
+            )
+
+        if not user_info.get("email_verified", False):
+            raise HTTPException(
+                status_code=400,
+                detail="Google email not verified",
+            )
+
+        user = user_service.get_user_by_email(
+            db,
+            email,
+        )
+
+        if not user:
+            username = email.split("@")[0]
+            random_password = secrets.token_urlsafe(32)
+
+            user = user_service.create_user(
+                db=db,
+                user_data=UserCreate(
+                    username=username,
+                    email=email,
+                    password=random_password,
+                ),
+                hashed_password=hash_password(
+                    random_password
+                ),
+            )
+
+        access_token = create_access_token(
+            user.id,
+            user.username,
+        )
+
+        refresh_token = create_refresh_token(
+            user.id,
+            user.username,
+        )
+
+        return RedirectResponse(
+    url=f"http://localhost:5173/oauth-success?access_token={access_token}&refresh_token={refresh_token}&user_id={user.id}&username={user.username}"
+)
+
+    except Exception as e:
+        raise HTTPException(
+            status_code=500,
+            detail="Google OAuth failed",
+        )
 
 # =====================================================
 # REFRESH TOKEN
@@ -184,11 +286,12 @@ def refresh_token(
     """
     Generate new access token using refresh token.
     """
-
     try:
         logger.info("AUTH: Refresh token request")
 
-        payload = decode_refresh_token(refresh_token)
+        payload = decode_refresh_token(
+            refresh_token
+        )
 
         if not payload:
             raise HTTPException(
@@ -250,7 +353,6 @@ def verify_token(
     """
     Verify access token.
     """
-
     try:
         payload = decode_access_token(token)
 
@@ -290,48 +392,6 @@ def verify_token(
 
 
 # =====================================================
-# GET USER
-# =====================================================
-
-
-@router.get("/{user_id}", response_model=UserWithTasks)
-def get_user(
-    user_id: int,
-    db: Session = Depends(get_db),
-):
-    """
-    Get user with tasks.
-    """
-
-    try:
-        user = user_service.get_user_with_tasks(
-            db,
-            user_id,
-        )
-
-        if not user:
-            raise HTTPException(
-                status_code=404,
-                detail="User not found",
-            )
-
-        return user
-
-    except HTTPException:
-        raise
-
-    except Exception as e:
-        logger.error(
-            f"USER API: Fetch failed | error={str(e)}"
-        )
-
-        raise HTTPException(
-            status_code=500,
-            detail="Failed to fetch user",
-        )
-
-
-# =====================================================
 # USER STATS
 # =====================================================
 
@@ -344,7 +404,6 @@ def get_user_stats(
     """
     Get task stats of user.
     """
-
     try:
         user = user_service.get_user_by_id(
             db,
@@ -390,4 +449,45 @@ def get_user_stats(
         raise HTTPException(
             status_code=500,
             detail="Failed to fetch stats",
+        )
+
+
+# =====================================================
+# GET USER
+# =====================================================
+
+
+@router.get("/{user_id}", response_model=UserWithTasks)
+def get_user(
+    user_id: int,
+    db: Session = Depends(get_db),
+):
+    """
+    Get user with tasks.
+    """
+    try:
+        user = user_service.get_user_with_tasks(
+            db,
+            user_id,
+        )
+
+        if not user:
+            raise HTTPException(
+                status_code=404,
+                detail="User not found",
+            )
+
+        return user
+
+    except HTTPException:
+        raise
+
+    except Exception as e:
+        logger.error(
+            f"USER API: Fetch failed | error={str(e)}"
+        )
+
+        raise HTTPException(
+            status_code=500,
+            detail="Failed to fetch user",
         )

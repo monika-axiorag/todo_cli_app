@@ -1,5 +1,3 @@
-// src/App.jsx
-
 import {
   BrowserRouter,
   Routes,
@@ -13,33 +11,54 @@ import axios from "axios";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
+import OAuthSuccess from "./pages/OAuthSuccess";
 
-function ProtectedRoute({ children, loading }) {
-  const token = localStorage.getItem("token");
+function ProtectedRoute({
+  children,
+  loading,
+}) {
+  const token =
+    localStorage.getItem("token");
 
-  if (loading) return <div>Loading...</div>;
+  if (loading) {
+    return <div>Loading...</div>;
+  }
 
-  return token ? children : <Navigate to="/" />;
+  return token ? (
+    children
+  ) : (
+    <Navigate to="/" />
+  );
 }
 
 export default function App() {
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] =
+    useState(true);
 
   useEffect(() => {
     const initAuth = async () => {
-      const token = localStorage.getItem("token");
+      const token =
+        localStorage.getItem("token");
+
       const refreshToken =
-        localStorage.getItem("refresh_token");
+        localStorage.getItem(
+          "refresh_token"
+        );
 
       if (!token && !refreshToken) {
         setLoading(false);
         return;
       }
 
+      if (!refreshToken) {
+        setLoading(false);
+        return;
+      }
+
       try {
         const res = await axios.post(
-            `http://localhost:8000/auth/refresh?refresh_token=${refreshToken}`
-          );
+          `http://localhost:8000/auth/refresh?refresh_token=${refreshToken}`
+        );
 
         localStorage.setItem(
           "token",
@@ -58,13 +77,35 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Login />} />
-        <Route path="/register" element={<Register />} />
+        <Route
+          path="/"
+          element={
+            localStorage.getItem(
+              "token"
+            ) ? (
+              <Navigate to="/dashboard" />
+            ) : (
+              <Login />
+            )
+          }
+        />
+
+        <Route
+          path="/register"
+          element={<Register />}
+        />
+
+        <Route
+          path="/oauth-success"
+          element={<OAuthSuccess />}
+        />
 
         <Route
           path="/dashboard"
           element={
-            <ProtectedRoute loading={loading}>
+            <ProtectedRoute
+              loading={loading}
+            >
               <Dashboard />
             </ProtectedRoute>
           }
