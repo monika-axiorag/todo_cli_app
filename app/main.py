@@ -1,4 +1,4 @@
-﻿from fastapi import FastAPI  # Import FastAPI for building the web app
+﻿from fastapi import FastAPI, Request  # Import FastAPI for building the web app
 import uvicorn  # Import uvicorn for running the ASGI server
 from fastapi.middleware.cors import CORSMiddleware  # Import CORS middleware for cross-origin requests
 from fastapi.middleware.trustedhost import TrustedHostMiddleware  # Import trusted host middleware (though not used here)
@@ -9,7 +9,7 @@ from slowapi.middleware import SlowAPIMiddleware  # Import slowapi middleware fo
 from starlette.middleware.base import BaseHTTPMiddleware  # Import base class for custom middleware
 import time  # Import time for measuring request duration
 import os  # Import os for environment variable access
-
+from collections import defaultdict
 from app.api.tasks import router as task_router  # Import file-based task API router
 from app.api.tasks_db import router as task_db_router  # Import DB-based task API router
 from app.api.auth import router as auth_router  # Import authentication API router
@@ -71,7 +71,24 @@ app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)  # Ad
 app.include_router(task_router, prefix="/tasks/file", tags=["File Tasks"])  # Include file-based task router
 app.include_router(auth_router, prefix="/auth", tags=["Authentication"])  # Include authentication router
 app.include_router(task_db_router, prefix="/tasks/db", tags=["DB Tasks"])  # Include DB-based task router
+request_counter = defaultdict(int)
 
+
+@app.middleware("http")
+async def count_hits(request: Request, call_next):
+    ip = get_remote_address(request)
+
+    request_counter[ip] += 1
+
+    response = await call_next(request)
+
+    # optional headers
+    response.headers["X-Total-Hits"] = str(request_counter[ip])
+    response.headers["X-Remaining-Hits"] = str(
+        max(0, 100 - request_counter[ip])
+    )
+
+    return response
 
 @app.on_event("startup")
 def on_startup():

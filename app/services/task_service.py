@@ -33,11 +33,11 @@ def add_task(user_id: int, title: str, description: str = None) -> Dict:
         raise
 
 
-def add_multiple_tasks(user_id: int, titles: List[str]) -> List[Dict]:
+def add_multiple_tasks(user_id: int, tasks: List[Dict[str, Optional[str]]]) -> List[Dict]:
     """Add multiple tasks for a user."""
     try:
-        logger.info(f"SERVICE: Adding multiple tasks for user | user_id={user_id} | count={len(titles)}")
-        user_tasks = add_multiple_tasks_for_user(user_id, titles)
+        logger.info(f"SERVICE: Adding multiple tasks for user | user_id={user_id} | count={len(tasks)}")
+        user_tasks = add_multiple_tasks_for_user(user_id, tasks)
         logger.info(f"SERVICE: Multiple tasks added | user_id={user_id} | count={len(user_tasks)}")
         return user_tasks
 

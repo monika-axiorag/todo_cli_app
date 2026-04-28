@@ -28,8 +28,9 @@ def create_task(task: TaskCreate, current_user = Depends(get_current_user)):
 def create_multiple_tasks(tasks: TaskMultiCreate, current_user = Depends(get_current_user)):
     """Create multiple tasks for the current user."""
     try:
-        logger.info(f"FILE API: Creating multiple tasks for user | user_id={current_user.id} | count={len(tasks.titles)}")
-        result = task_service.add_multiple_tasks(current_user.id, tasks.titles)
+        task_dicts = [{"title": t.title, "description": t.description} for t in tasks.tasks]
+        logger.info(f"FILE API: Creating multiple tasks for user | user_id={current_user.id} | count={len(task_dicts)}")
+        result = task_service.add_multiple_tasks(current_user.id, task_dicts)
         logger.info(f"FILE API: Successfully created {len(result)} tasks for user | user_id={current_user.id}")
         return result
     except Exception as e:

@@ -29,24 +29,12 @@ class TaskCreate(BaseModel):
 
 class TaskMultiCreate(BaseModel):
     """Schema for creating multiple tasks."""
-    titles: List[str] = Field(
+    tasks: List[TaskCreate] = Field(
         ...,
         min_items=1,
-        example=["Buy milk", "Read book"],
-        description="List of task titles"
+        example=[{"title": "Buy milk", "description": "Buy 2 liters of milk"}, {"title": "Read book"}],
+        description="List of tasks to create"
     )
-
-    @field_validator("titles")
-    @classmethod
-    def validate_titles(cls, values: List[str]) -> List[str]:
-        """Validate each title in the list."""
-        cleaned_titles = []
-        for title in values:
-            title = title.strip()
-            if not title:
-                raise ValueError("Task titles cannot contain empty values")
-            cleaned_titles.append(title)
-        return cleaned_titles
 
 
 class TaskResponse(BaseModel):
@@ -95,6 +83,7 @@ class UserCreate(UserBase):
 class UserResponse(UserBase):
     """Schema for returning user data."""
     id: int = Field(..., description="Unique user identifier")
+    role: str = Field(..., min_length=1, max_length=100, description="User role")
     created_at: datetime = Field(..., description="User creation timestamp")
     updated_at: datetime = Field(..., description="User last update timestamp")
 

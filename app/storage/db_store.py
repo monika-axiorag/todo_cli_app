@@ -1,4 +1,4 @@
-from typing import List, Optional
+from typing import List, Optional ,Dict
 
 from sqlalchemy.orm import Session
 
@@ -55,13 +55,16 @@ def add_task_for_user(db: Session, user_id: int, title: str, description: str = 
     return user_task
 
 
-def add_multiple_tasks_for_user(db: Session, user_id: int, titles: List[str]) -> List[UserTask]:
+def add_multiple_tasks_for_user(db: Session, user_id: int, tasks: List[Dict[str, Optional[str]]]) -> List[UserTask]:
     """Add multiple tasks for a user in one transaction."""
     user_tasks = []
     
-    for title in titles:
+    for task_data in tasks:
+        title = task_data["title"]
+        description = task_data.get("description")
+        
         # Get or create task
-        task = get_or_create_task(db, title)
+        task = get_or_create_task(db, title, description)
         
         # Check if user already has this task
         existing = db.query(UserTask).filter(

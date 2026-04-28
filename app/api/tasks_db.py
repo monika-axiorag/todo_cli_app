@@ -1,10 +1,10 @@
 from fastapi import APIRouter, Depends, HTTPException
-from typing import List
+from typing import List,Dict, Optional
 from sqlalchemy.orm import Session
 
 from app.schemas.task import TaskCreate, TaskMultiCreate, UserTaskResponse
 from app.services import task_db_service
-from app.dependencies import get_current_user
+from app.dependencies import get_current_user,require_admin
 from app.db.session import get_db
 from app.utils.logger import logger
 
@@ -25,11 +25,12 @@ def create_task(task: TaskCreate, current_user = Depends(get_current_user), db: 
 
 
 @router.post("/bulk", response_model=List[UserTaskResponse])
-def create_multiple_tasks(tasks: TaskMultiCreate, current_user = Depends(get_current_user), db: Session = Depends(get_db)):
+def create_multiple_tasks(tasks: TaskMultiCreate, current_user = Depends(require_admin), db: Session = Depends(get_db)):
     """Add multiple tasks for the current user."""
     try:
-        logger.info(f"DB API: Creating multiple tasks for user | user_id={current_user.id} | count={len(tasks.titles)}")
-        result = task_db_service.add_multiple_tasks(db, current_user.id, tasks.titles)
+        task_dicts = [{"title": t.title, "description": t.description} for t in tasks.tasks]
+        logger.info(f"DB API: Creating multiple tasks for user | user_id={current_user.id} | count={len(task_dicts)}")
+        result = task_db_service.add_multiple_tasks(db, current_user.id, task_dicts)
         logger.info(f"DB API: Successfully added {len(result)} tasks for user | user_id={current_user.id}")
         return result
     except Exception as e:

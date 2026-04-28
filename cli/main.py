@@ -45,7 +45,7 @@ def main():
                 return
 
             title = " ".join(sys.argv[2:])
-            task = task_service.add_task(title)
+            task = task_service.add_task(1, title)  # Assuming user_id=1 for CLI
 
             print(f"✅ Task added: {task['id']} | {task['title']}")
 
@@ -57,7 +57,8 @@ def main():
                 return
 
             titles = sys.argv[2:]
-            tasks = task_service.add_multiple_tasks(titles)
+            tasks = [{"title": title, "description": None} for title in titles]
+            tasks = task_service.add_multiple_tasks(1, tasks)  # Assuming user_id=1 for CLI
 
             print(f"✅ {len(tasks)} tasks added")
             for t in tasks:
@@ -65,7 +66,7 @@ def main():
 
         # ---------------- LIST ----------------
         elif command == "list":
-            tasks = task_service.get_all_tasks()
+            tasks = task_service.get_user_tasks_service(1)
 
             if not tasks:
                 print("📭 No tasks found")
@@ -83,8 +84,8 @@ def main():
                 print("Error: Task ID required")
                 return
 
-            task_id = sys.argv[2]
-            task = task_service.complete_task(task_id)
+            task_id = int(sys.argv[2])
+            task = task_service.complete_task(1, task_id)
 
             if not task:
                 logger.warning(f"CLI: Task not found | id={task_id}")

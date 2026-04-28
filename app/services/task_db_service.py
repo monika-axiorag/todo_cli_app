@@ -1,4 +1,4 @@
-from typing import List, Optional
+from typing import List, Optional, Dict
 
 from sqlalchemy.orm import Session
 
@@ -29,10 +29,10 @@ def add_task(db: Session, user_id: int, title: str, description: str = None) -> 
     return _user_task_to_dict(user_task)
 
 
-def add_multiple_tasks(db: Session, user_id: int, titles: List[str]) -> List[dict]:
+def add_multiple_tasks(db: Session, user_id: int, tasks: List[Dict[str, Optional[str]]]) -> List[dict]:
     """Add multiple tasks for a user."""
-    logger.info(f"DB SERVICE: Adding multiple tasks for user | user_id={user_id} | count={len(titles)}")
-    user_tasks = add_multiple_tasks_for_user(db, user_id, titles)
+    logger.info(f"DB SERVICE: Adding multiple tasks for user | user_id={user_id} | count={len(tasks)}")
+    user_tasks = add_multiple_tasks_for_user(db, user_id, tasks)
     return [_user_task_to_dict(ut) for ut in user_tasks]
 
 

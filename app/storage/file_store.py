@@ -135,12 +135,15 @@ def add_task_for_user(user_id: int, title: str, description: str = None) -> Dict
     return user_task
 
 
-def add_multiple_tasks_for_user(user_id: int, titles: List[str]) -> List[Dict]:
+def add_multiple_tasks_for_user(user_id: int, tasks: List[Dict[str, Optional[str]]]) -> List[Dict]:
     """Add multiple tasks for a user."""
     user_tasks = []
     
-    for title in titles:
-        user_task = add_task_for_user(user_id, title)
+    for task_data in tasks:
+        title = task_data["title"]
+        description = task_data.get("description")
+        
+        user_task = add_task_for_user(user_id, title, description)
         user_tasks.append(user_task)
     
     logger.info(f"FILE STORAGE: Bulk user-tasks created | user_id={user_id} | count={len(user_tasks)}")
