@@ -6,7 +6,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import RedirectResponse
 from sqlalchemy.orm import Session
 from sqlalchemy import func
-
+from fastapi import Request
 from app.schemas.task import (
     UserCreate,
     UserResponse,
@@ -19,6 +19,7 @@ from app.schemas.task import (
 from app.services import user_service
 from app.db.session import get_db
 from app.utils.logger import logger
+from app.utils.rate_limiter import limiter, RATE_LIMIT
 
 from app.utils.auth import (
     hash_password,
@@ -42,7 +43,8 @@ router = APIRouter()
 
 
 @router.post("/register", response_model=UserResponse)
-def register(user: UserCreate, db: Session = Depends(get_db)):
+@limiter.limit(RATE_LIMIT)
+def register(request: Request,user: UserCreate, db: Session = Depends(get_db)):
     """
     Register new user.
     """
@@ -108,7 +110,9 @@ def register(user: UserCreate, db: Session = Depends(get_db)):
 
 
 @router.post("/login", response_model=OAuthResponse)
+@limiter.limit(RATE_LIMIT)
 def login(
+    request: Request,
     credentials: UserLogin,
     db: Session = Depends(get_db),
 ):
@@ -201,7 +205,9 @@ def google_login():
 
 
 @router.get("/google/callback")
+@limiter.limit(RATE_LIMIT)
 def google_callback(
+    request: Request,
     code: str,
     db: Session = Depends(get_db),
 ):
@@ -279,7 +285,9 @@ def google_callback(
 
 
 @router.post("/refresh", response_model=dict)
+@limiter.limit(RATE_LIMIT)
 def refresh_token(
+    request: Request,
     refresh_token: str,
     db: Session = Depends(get_db),
 ):
@@ -346,7 +354,9 @@ def refresh_token(
 
 
 @router.get("/verify", response_model=UserResponse)
+@limiter.limit(RATE_LIMIT)
 def verify_token(
+    request: Request,
     token: str,
     db: Session = Depends(get_db),
 ):
@@ -397,7 +407,9 @@ def verify_token(
 
 
 @router.get("/{user_id}/stats", response_model=UserStats)
+@limiter.limit(RATE_LIMIT)
 def get_user_stats(
+    request: Request,
     user_id: int,
     db: Session = Depends(get_db),
 ):
@@ -458,7 +470,9 @@ def get_user_stats(
 
 
 @router.get("/{user_id}", response_model=UserWithTasks)
+@limiter.limit(RATE_LIMIT)
 def get_user(
+    request: Request,
     user_id: int,
     db: Session = Depends(get_db),
 ):

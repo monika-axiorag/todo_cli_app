@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException,Request
 from typing import List,Dict, Optional
 from sqlalchemy.orm import Session
 
@@ -7,12 +7,14 @@ from app.services import task_db_service
 from app.dependencies import get_current_user,require_admin
 from app.db.session import get_db
 from app.utils.logger import logger
+from app.utils.rate_limiter import limiter, RATE_LIMIT
 
 router = APIRouter()
 
 
 @router.post("/", response_model=UserTaskResponse)
-def create_task(task: TaskCreate, current_user = Depends(get_current_user), db: Session = Depends(get_db)):
+@limiter.limit(RATE_LIMIT)
+def create_task(request: Request,task: TaskCreate, current_user = Depends(get_current_user), db: Session = Depends(get_db)):
     """Create or reference a task for the current user."""
     try:
         logger.info(f"DB API: Creating task for user | user_id={current_user.id} | title='{task.title}'")
@@ -25,7 +27,8 @@ def create_task(task: TaskCreate, current_user = Depends(get_current_user), db: 
 
 
 @router.post("/bulk", response_model=List[UserTaskResponse])
-def create_multiple_tasks(tasks: TaskMultiCreate, current_user = Depends(require_admin), db: Session = Depends(get_db)):
+@limiter.limit(RATE_LIMIT)
+def create_multiple_tasks(request: Request,tasks: TaskMultiCreate, current_user = Depends(require_admin), db: Session = Depends(get_db)):
     """Add multiple tasks for the current user."""
     try:
         task_dicts = [{"title": t.title, "description": t.description} for t in tasks.tasks]
@@ -39,7 +42,8 @@ def create_multiple_tasks(tasks: TaskMultiCreate, current_user = Depends(require
 
 
 @router.get("/", response_model=List[UserTaskResponse])
-def get_user_tasks(current_user = Depends(get_current_user), db: Session = Depends(get_db)):
+@limiter.limit("10/minute")
+def get_user_tasks(request: Request,current_user = Depends(get_current_user), db: Session = Depends(get_db)):
     """Retrieve all tasks for the current user."""
     try:
         logger.info(f"DB API: Fetching tasks for user | user_id={current_user.id}")
@@ -52,7 +56,8 @@ def get_user_tasks(current_user = Depends(get_current_user), db: Session = Depen
 
 
 @router.patch("/{task_id}", response_model=UserTaskResponse)
-def complete_task(task_id: int, current_user = Depends(get_current_user), db: Session = Depends(get_db)):
+@limiter.limit(RATE_LIMIT)
+def complete_task(request: Request,task_id: int, current_user = Depends(get_current_user), db: Session = Depends(get_db)):
     """Mark a task as completed for the current user."""
     try:
         logger.info(f"DB API: Completing task for user | user_id={current_user.id} | task_id={task_id}")

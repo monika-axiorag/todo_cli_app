@@ -2,14 +2,11 @@
 import uvicorn  # Import uvicorn for running the ASGI server
 from fastapi.middleware.cors import CORSMiddleware  # Import CORS middleware for cross-origin requests
 from fastapi.middleware.trustedhost import TrustedHostMiddleware  # Import trusted host middleware (though not used here)
-from slowapi import Limiter, _rate_limit_exceeded_handler  # Import rate limiter and exception handler from slowapi
-from slowapi.util import get_remote_address  # Import utility to get client IP for rate limiting
-from slowapi.errors import RateLimitExceeded  # Import rate limit exceeded exception
-from slowapi.middleware import SlowAPIMiddleware  # Import slowapi middleware for rate limiting
 from starlette.middleware.base import BaseHTTPMiddleware  # Import base class for custom middleware
-import time  # Import time for measuring request duration
+import time  # Import time for measuring request 
 import os  # Import os for environment variable access
 from collections import defaultdict
+from app.utils.rate_limiter import get_remote_address, init_rate_limiter
 from app.api.tasks import router as task_router  # Import file-based task API router
 from app.api.tasks_db import router as task_db_router  # Import DB-based task API router
 from app.api.auth import router as auth_router  # Import authentication API router
@@ -25,7 +22,7 @@ with engine.begin() as conn:
     conn.exec_driver_sql("CREATE SCHEMA IF NOT EXISTS todo")  # Create 'todo' schema if it doesn't exist
 
 # Rate limiting setup
-limiter = Limiter(key_func=get_remote_address, default_limits=[os.getenv("RATE_LIMIT", "100/hour")])  # Initialize rate limiter with IP-based key and default limit
+# Use shared util module for SlowAPI configuration and app initialization
 
 # Custom logging middleware
 class LoggingMiddleware(BaseHTTPMiddleware):
@@ -47,11 +44,8 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
 
 app = FastAPI(title="Todo CLI + API")  # Create FastAPI app instance
 
-# Attach limiter to app state for SlowAPIMiddleware
-app.state.limiter = limiter
-
+init_rate_limiter(app)
 # Add middleware
-app.add_middleware(SlowAPIMiddleware)  # Add rate limiting middleware
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -64,9 +58,6 @@ app.add_middleware(
 )  # Add CORS middleware
 app.add_middleware(LoggingMiddleware)  # Add custom logging middleware
 app.add_middleware(SecurityHeadersMiddleware)  # Add security headers middleware
-
-# Rate limiting exception handler
-app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)  # Add handler for rate limit exceptions
 
 app.include_router(task_router, prefix="/tasks/file", tags=["File Tasks"])  # Include file-based task router
 app.include_router(auth_router, prefix="/auth", tags=["Authentication"])  # Include authentication router

@@ -1,18 +1,20 @@
+from fastapi import Request
+
 from fastapi import APIRouter, HTTPException, Depends
 from typing import List
-from sqlalchemy.orm import Session
 
 from app.schemas.task import TaskCreate, TaskMultiCreate, UserTaskResponse
 from app.services import task_service
 from app.dependencies import get_current_user
-from app.db.session import get_db
 from app.utils.logger import logger
+from app.utils.rate_limiter import limiter, RATE_LIMIT
 
 router = APIRouter()
 
 
 @router.post("/", response_model=UserTaskResponse)
-def create_task(task: TaskCreate, current_user = Depends(get_current_user)):
+@limiter.limit(RATE_LIMIT)
+def create_task(request: Request,task: TaskCreate, current_user = Depends(get_current_user)):
     """Create a task for the current user."""
     try:
         logger.info(f"FILE API: Creating task for user | user_id={current_user.id} | title='{task.title}'")
@@ -25,7 +27,8 @@ def create_task(task: TaskCreate, current_user = Depends(get_current_user)):
 
 
 @router.post("/bulk", response_model=List[UserTaskResponse])
-def create_multiple_tasks(tasks: TaskMultiCreate, current_user = Depends(get_current_user)):
+@limiter.limit(RATE_LIMIT)
+def create_multiple_tasks(request: Request,tasks: TaskMultiCreate, current_user = Depends(get_current_user)):
     """Create multiple tasks for the current user."""
     try:
         task_dicts = [{"title": t.title, "description": t.description} for t in tasks.tasks]
@@ -39,7 +42,8 @@ def create_multiple_tasks(tasks: TaskMultiCreate, current_user = Depends(get_cur
 
 
 @router.get("/", response_model=List[UserTaskResponse])
-def get_tasks(current_user = Depends(get_current_user)):
+@limiter.limit(RATE_LIMIT)
+def get_tasks(request: Request, current_user = Depends(get_current_user)):
     """Retrieve all tasks for the current user."""
     try:
         logger.info(f"FILE API: Fetching tasks for user | user_id={current_user.id}")
@@ -52,7 +56,8 @@ def get_tasks(current_user = Depends(get_current_user)):
 
 
 @router.patch("/{task_id}", response_model=UserTaskResponse)
-def complete_task(task_id: int, current_user = Depends(get_current_user)):
+@limiter.limit(RATE_LIMIT)
+def complete_task(request: Request, task_id: int, current_user = Depends(get_current_user)):
     """Mark a task as completed for the current user."""
     try:
         logger.info(f"FILE API: Completing task | user_id={current_user.id} | task_id={task_id}")
@@ -68,16 +73,6 @@ def complete_task(task_id: int, current_user = Depends(get_current_user)):
         logger.error(f"FILE API: Failed to complete task | user_id={current_user.id} | task_id={task_id} | error={str(e)}")
         raise HTTPException(status_code=500, detail="Failed to complete task")
 
-        logger.info(f"API: Retrieved {len(result)} tasks")
-        return result
-
-    except Exception as e:
-        logger.error(f"API: Failed to fetch tasks | error={str(e)}")
-        raise HTTPException(status_code=500, detail="Failed to fetch tasks")
-
-
-@router.patch("/{task_id}", response_model=UserTaskResponse)
-def complete_task(task_id: str):
     """
     Mark a task as completed.
 

@@ -1,3 +1,5 @@
+from fastapi import Request
+
 from fastapi import APIRouter, Depends, HTTPException
 from typing import List
 from sqlalchemy.orm import Session
@@ -5,11 +7,13 @@ from app.schemas.task import UserCreate, UserResponse, UserWithTasks
 from app.services import user_service
 from app.db.session import get_db
 from app.utils.logger import logger
+from app.utils.rate_limiter import limiter, RATE_LIMIT
 
 router = APIRouter()
 
 @router.post("/", response_model=UserResponse)
-def create_user(user: UserCreate, db: Session = Depends(get_db)):
+@limiter.limit(RATE_LIMIT)
+def create_user(request: Request,user: UserCreate, db: Session = Depends(get_db)):
     """Create a new user."""
     try:
         logger.info(f"USER API: Creating user | username={user.username}")
@@ -31,7 +35,8 @@ def create_user(user: UserCreate, db: Session = Depends(get_db)):
         raise HTTPException(status_code=500, detail="Failed to create user")
 
 @router.get("/{user_id}", response_model=UserWithTasks)
-def get_user(user_id: str, db: Session = Depends(get_db)):
+@limiter.limit(RATE_LIMIT)
+def get_user(request: Request,user_id: str, db: Session = Depends(get_db)):
     """Get user with their tasks."""
     try:
         logger.info(f"USER API: Fetching user | id={user_id}")
