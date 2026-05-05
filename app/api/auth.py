@@ -43,7 +43,6 @@ router = APIRouter()
 
 
 @router.post("/register", response_model=UserResponse)
-@limiter.limit(RATE_LIMIT)
 def register(request: Request,user: UserCreate, db: Session = Depends(get_db)):
     """
     Register new user.
@@ -110,7 +109,6 @@ def register(request: Request,user: UserCreate, db: Session = Depends(get_db)):
 
 
 @router.post("/login", response_model=OAuthResponse)
-@limiter.limit(RATE_LIMIT)
 def login(
     request: Request,
     credentials: UserLogin,
@@ -205,7 +203,6 @@ def google_login():
 
 
 @router.get("/google/callback")
-@limiter.limit(RATE_LIMIT)
 def google_callback(
     request: Request,
     code: str,

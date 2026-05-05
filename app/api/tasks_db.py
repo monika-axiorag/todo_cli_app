@@ -13,7 +13,7 @@ router = APIRouter()
 
 
 @router.post("/", response_model=UserTaskResponse)
-@limiter.limit(RATE_LIMIT)
+@limiter.limit("2/minute")
 def create_task(request: Request,task: TaskCreate, current_user = Depends(get_current_user), db: Session = Depends(get_db)):
     """Create or reference a task for the current user."""
     try:

@@ -16,6 +16,8 @@ dependencies = [
     "slowapi>=0.1.9",
     "sqlalchemy>=2.0.49",
     "uvicorn>=0.33.0",
+    "redis>=6.1.1",
+    "limits>=3.13.0",
 ]
 
 [tool.uv]
