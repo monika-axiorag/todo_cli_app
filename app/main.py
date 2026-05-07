@@ -1,125 +1,184 @@
-﻿from fastapi import FastAPI, Request  # Import FastAPI for building the web app
-import uvicorn  # Import uvicorn for running the ASGI server
-from fastapi.middleware.cors import CORSMiddleware  # Import CORS middleware for cross-origin requests
-from fastapi.middleware.trustedhost import TrustedHostMiddleware  # Import trusted host middleware (though not used here)
-from starlette.middleware.base import BaseHTTPMiddleware  # Import base class for custom middleware
-import time  # Import time for measuring request 
-import os  # Import os for environment variable access
+﻿from fastapi import FastAPI, Request
+import uvicorn
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.trustedhost import TrustedHostMiddleware
+from starlette.middleware.base import BaseHTTPMiddleware
+import time
+import os
 from collections import defaultdict
-from app.utils.rate_limiter import get_remote_address, init_rate_limiter
-from app.api.tasks import router as task_router  # Import file-based task API router
-from app.api.tasks_db import router as task_db_router  # Import DB-based task API router
-from app.api.auth import router as auth_router  # Import authentication API router
-from app.utils.logger import logger  # Import custom logger for logging events
-from app.db.session import engine  # Import database engine
-from app.models.task import Task  # Import Task model
-from app.models.user import User  # Import User model
-from app.db.base import Base  # Import base class for SQLAlchemy models
+
+from app.api.tasks import router as task_router
+from app.api.tasks_db import router as task_db_router
+from app.api.auth import router as auth_router
+from app.utils.logger import logger
+from app.db.session import engine
+from app.models.task import Task
+from app.models.user import User
+from app.db.base import Base
 from dotenv import load_dotenv
+
+from app.utils.rate_limiter import (
+    init_rate_limiter,
+    get_user_id
+)
+
 load_dotenv()
+
 # Ensure database schema exists before table creation.
 with engine.begin() as conn:
-    conn.exec_driver_sql("CREATE SCHEMA IF NOT EXISTS todo")  # Create 'todo' schema if it doesn't exist
+    conn.exec_driver_sql(
+        "CREATE SCHEMA IF NOT EXISTS todo"
+    )
 
-# Rate limiting setup
-# Use shared util module for SlowAPI configuration and app initialization
 
 # Custom logging middleware
 class LoggingMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request, call_next):
-        start_time = time.time()  # Record start time
-        response = await call_next(request)  # Process the request
-        process_time = time.time() - start_time  # Calculate processing time
-        logger.info(f"REQUEST: {request.method} {request.url} - Status: {response.status_code} - Time: {process_time:.4f}s - IP: {request.client.host}")  # Log request details
-        return response  # Return the response
+        start_time = time.time()
+
+        response = await call_next(request)
+
+        process_time = time.time() - start_time
+
+        logger.info(
+            f"REQUEST: {request.method} "
+            f"{request.url} - "
+            f"Status: {response.status_code} - "
+            f"Time: {process_time:.4f}s - "
+            f"IP: {request.client.host}"
+        )
+
+        return response
+
 
 # Security headers middleware
-class SecurityHeadersMiddleware(BaseHTTPMiddleware):
+class SecurityHeadersMiddleware(
+    BaseHTTPMiddleware
+):
     async def dispatch(self, request, call_next):
-        response = await call_next(request)  # Process the request
-        response.headers["X-Content-Type-Options"] = "nosniff"  # Prevent MIME type sniffing
-        response.headers["X-Frame-Options"] = "DENY"  # Prevent clickjacking
-        response.headers["X-XSS-Protection"] = "1; mode=block"  # Enable XSS protection
-        return response  # Return the response
+        response = await call_next(request)
 
-app = FastAPI(title="Todo CLI + API")  # Create FastAPI app instance
+        response.headers[
+            "X-Content-Type-Options"
+        ] = "nosniff"
 
+        response.headers[
+            "X-Frame-Options"
+        ] = "DENY"
+
+        response.headers[
+            "X-XSS-Protection"
+        ] = "1; mode=block"
+
+        return response
+
+
+app = FastAPI(title="Todo CLI + API")
+
+# Initialize rate limiter
 init_rate_limiter(app)
+
 # Add middleware
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
         "http://127.0.0.1:5173",
-        "http://localhost:3000",],  # Configure for production
+        "http://localhost:3000",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
-)  # Add CORS middleware
-app.add_middleware(LoggingMiddleware)  # Add custom logging middleware
-app.add_middleware(SecurityHeadersMiddleware)  # Add security headers middleware
+)
 
-app.include_router(task_router, prefix="/tasks/file", tags=["File Tasks"])  # Include file-based task router
-app.include_router(auth_router, prefix="/auth", tags=["Authentication"])  # Include authentication router
-app.include_router(task_db_router, prefix="/tasks/db", tags=["DB Tasks"])  # Include DB-based task router
+app.add_middleware(LoggingMiddleware)
+
+app.add_middleware(
+    SecurityHeadersMiddleware
+)
+
+# Routers
+app.include_router(
+    task_router,
+    prefix="/tasks/file",
+    tags=["File Tasks"]
+)
+
+app.include_router(
+    auth_router,
+    prefix="/auth",
+    tags=["Authentication"]
+)
+
+app.include_router(
+    task_db_router,
+    prefix="/tasks/db",
+    tags=["DB Tasks"]
+)
+
+# Request counter
 request_counter = defaultdict(int)
 
 
 @app.middleware("http")
-async def count_hits(request: Request, call_next):
-    ip = get_remote_address(request)
+async def count_hits(
+    request: Request,
+    call_next
+):
+    user = get_user_id(request)
 
-    request_counter[ip] += 1
+    request_counter[user] += 1
 
     response = await call_next(request)
 
-    # optional headers
-    response.headers["X-Total-Hits"] = str(request_counter[ip])
-    response.headers["X-Remaining-Hits"] = str(
-        max(0, 100 - request_counter[ip])
+    response.headers[
+        "X-Total-Hits"
+    ] = str(request_counter[user])
+
+    response.headers[
+        "X-Remaining-Hits"
+    ] = str(
+        max(
+            0,
+            100 - request_counter[user]
+        )
     )
 
     return response
 
+
 @app.on_event("startup")
 def on_startup():
-    """
-    Event triggered when the FastAPI application starts.
-
-    Used for initializing resources, logging startup, etc.
-    """
-    logger.info("APP: FastAPI application starting up")  # Log app startup
+    logger.info(
+        "APP: FastAPI application starting up"
+    )
 
 
 @app.on_event("shutdown")
 def on_shutdown():
-    """
-    Event triggered when the FastAPI application shuts down.
-
-    Used for cleanup activities.
-    """
-    logger.info("APP: FastAPI application shutting down")  # Log app shutdown
+    logger.info(
+        "APP: FastAPI application shutting down"
+    )
 
 
 def start():
-    """
-    Entry point to start the FastAPI server.
-
-    This function is used by CLI (start-api) to launch the API server.
-
-    Raises:
-        Exception: If server fails to start.
-    """
     try:
-        logger.info("APP: Starting FastAPI server on http://127.0.0.1:8000")  # Log server start
+        logger.info(
+            "APP: Starting FastAPI server on "
+            "http://127.0.0.1:8000"
+        )
 
-        uvicorn.run(  # Run the server
-            "app.main:app",  # App module
-            host="127.0.0.1",  # Host
-            port=8000,  # Port
-            reload=True  # Enable reload for development
+        uvicorn.run(
+            "app.main:app",
+            host="127.0.0.1",
+            port=8000,
+            reload=True
         )
 
     except Exception as e:
-        logger.error(f"APP: Failed to start server | error={str(e)}")  # Log error
-        raise  # Re-raise exception
+        logger.error(
+            f"APP: Failed to start server | "
+            f"error={str(e)}"
+        )
+
+        raise
